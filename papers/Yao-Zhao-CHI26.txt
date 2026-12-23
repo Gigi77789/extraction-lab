@@ -1,0 +1,2117 @@
+
+
+===== PAGE 1 =====
+Exploring Collaboration Breakdowns Between Provider Teams 
+and Patients in Post-Surgery Care 
+Bingsheng Yao∗ 
+Northeastern University 
+Boston, Massachusetts, USA 
+b.yao@northeastern.edu 
+Menglin Zhao∗ 
+Northeastern University 
+Boston, Massachusetts, USA 
+zhao.mengl@northeastern.edu 
+Zhan Zhang 
+Pace University 
+New York, New York, USA 
+zzhang@pace.edu 
+Pengqi Wang 
+The Ohio State University 
+Columbus, Ohio, USA 
+wang.19883@osu.edu 
+Emma G Chester 
+The Ohio State University 
+Columbus, Ohio, USA 
+emma.chester@osumc.edu 
+Changchang Yin 
+The Ohio State University 
+Columbus, Ohio, USA 
+yin.731@osu.edu 
+Tianshi Li 
+Khoury College of Computer Sciences 
+Northeastern University 
+Boston, Massachusetts, USA 
+tia.li@northeastern.edu 
+Varun Mishra 
+Northeastern University 
+Boston, Massachusetts, USA 
+v.mishra@northeastern.edu 
+Lace M. Padilla 
+Khoury College of Computer Science 
+Northeastern University 
+Boston, Massachusetts, USA 
+l.padilla@northeastern.edu 
+Odysseas P Chatzipanagiotou 
+The Ohio State University 
+Columbus, Ohio, USA 
+chat40@osumc.edu 
+Timothy Pawlik 
+The Ohio State University 
+Columbus, Ohio, USA 
+tim.pawlik@osumc.edu 
+Ping Zhang 
+The Ohio State University 
+Columbus, Ohio, USA 
+zhang.10631@osu.edu 
+Weidan Cao† 
+The Ohio State University 
+Columbus, Ohio, USA 
+weidan.cao@osumc.edu 
+Dakuo Wang† 
+Northeastern University 
+Boston, Massachusetts, USA 
+d.wang@northeastern.edu 
+Abstract 
+Post-surgery care involves ongoing collaboration between provider 
+teams and patients, which starts from post-surgery hospitalization 
+through home recovery after discharge. While prior HCI research 
+has primarily examined patients’ challenges at home, less is known 
+about how provider teams coordinate discharge preparation and 
+care handoffs, and how breakdowns in communication and care 
+pathways may affect patient recovery. To investigate this gap, we 
+conducted semi-structured interviews with 13 healthcare providers 
+and 4 patients in the context of gastrointestinal (GI) surgery. We 
+found coordination boundaries between in- and out-patient teams, 
+coupled with complex organizational structures within teams, im­
+peded the “invisible work” of preparing patients’ home care plans 
+and triaging patient information. For patients, these breakdowns 
+resulted in inadequate preparation for home transition and frag­
+mented self-collected data, both of which undermine timely clinical 
+∗Both authors contributed equally to the paper. 
+†Corresponding author: weidan.cao@osumc.edu, d.wang@northeastern.edu 
+This work is licensed under a Creative Commons Attribution 4.0 International License. 
+CHI ’26, Barcelona, Spain 
+© 2026 Copyright held by the owner/author(s). 
+ACM ISBN 979-8-4007-2278-3/26/04 
+https://doi.org/10.1145/3772318.3791960 
+decision-making. Based on these findings, we outline design oppor­
+tunities to formalize task ownership and handoffs, contextualize 
+co-temporal signals, and align care plans with home resources. 
+CCS Concepts 
+• Human-centered computing → Empirical studies in HCI; 
+Empirical studies in collaborative and social computing. 
+Keywords 
+collaboration, patient-provider communication, continuity of care, 
+patient care, invisible work, articulation work, care transitions 
+ACM Reference Format: 
+Bingsheng Yao, Menglin Zhao, Zhan Zhang, Pengqi Wang, Emma G Chester, 
+Changchang Yin, Tianshi Li, Varun Mishra, Lace M. Padilla, Odysseas P 
+Chatzipanagiotou, Timothy Pawlik, Ping Zhang, Weidan Cao, and Dakuo 
+Wang. 2026. Exploring Collaboration Breakdowns Between Provider Teams 
+and Patients in Post-Surgery Care. In Proceedings of the 2026 CHI Confer­
+ence on Human Factors in Computing Systems (CHI ’26), April 13–17, 2026, 
+Barcelona, Spain. ACM, New York, NY, USA, 17 pages. https://doi.org/10. 
+1145/3772318.3791960 
+1 Introduction 
+Patients’ recovery journey after major surgeries often constitutes a 
+critical care transition. Immediately after surgery, patients, while 
+
+
+===== PAGE 2 =====
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+Yao and Zhao et al. 
+Patien
+Patien 
+In-Patient Provider Tea 
+In-Patient Provider Tea 
+Nurs 
+Nurs
+Nurs 
+Go over 
+instruction and 
+demo tool us 
+Provide care after 
+patient’s surger 
+Discuss the time of 
+discharging patien 
+Lack health 
+literacy with high 
+cognitive loa 
+Lack skill 
+to handle 
+mistake 
+Practice 
+tool us 
+Discharge 
+instructio 
+Tool 
+Supporting 
+staf 
+(e.g., social worker 
+and case manager 
+Surgeo 
+Report discomfor 
+Provide instruction 
+Recover in hospita 
+Prepare for discharg 
+Recover at hom 
+Self-manage car 
+Delayed support 
+Communication 
+barrier 
+Physicia 
+Physicia 
+Nurs 
+Nurs 
+Nurs 
+Nurse manage 
+Out-Patient Provider Tea 
+Complicated 
+organizational 
+structur 
+If physicians 
+not availabl 
+Triag 
+Triag 
+Seek hel 
+.. 
+.. 
+.. 
+Patien 
+mHealt 
+After visit summary 
+(AVS 
+Record patient’ informatio 
+May miss or misrecord patient informatio 
+Hard to reach ou 
+Seek clarification if unsure about AV 
+Figure 1: An illustration of how multi-stakeholders collaborate during the post-surgical care transition process. Through 
+interviews with 13 care providers and four patients, we identified coordination and communication breakdowns between 
+in-patient and out-patient care provider teams, and between patients and providers, which create challenges for patients to 
+prepare self-management of care at home and can lead to a delay in care support. 
+hospitalized, rely on a tightly coupled infrastructure where sur­
+geons, nurses, and social workers collaborate to provide continu­
+ous monitoring and immediate intervention [6, 70, 83, 87]. Once 
+discharged from the hospital, patients must rely on themselves 
+or family caregivers to manage their post-surgery care at home. 
+Nevertheless, complicated post-surgery care routines, which often 
+include medication schedules, wound hygiene, and symptom mon­
+itoring, are mentally and physically demanding for patients and 
+caregivers, who do not possess care expertise [19, 54, 67, 105]. Thus, 
+patients could feel unprepared for wound care and are often afraid 
+to remove their surgical dressings, while family members worry 
+about accidentally damaging the wound [89]. Such a care transition 
+is particularly demanding following Gastrointestinal (GI) surgery 
+because patients face a high risk of severe complications, such 
+as organ failure [22, 53, 86], while simultaneously being required 
+to manage mobility impairments and specialized medical appara­
+tuses [99], such as surgical drains and feeding tubes [20, 76, 77]. 
+Various assistive technologies have been designed by the HCI 
+and medical informatics communities to support patients’ post-
+surgery at home. For instance, personal informatics, wearables, and 
+AI-based remote patient monitoring (RPM) systems were designed 
+to allow providers to track patients’ physical well-being [41, 44, 
+66, 68, 106], assist patients’ daily self-care at home [44, 99], and 
+enable early identification of abnormal signals about complica­
+tions [7, 90]. Nevertheless, patient adherence to care procedures 
+and the effectiveness of self-care management with these tech­
+nologies remain unsatisfactory, largely because patients lack the 
+necessary resources, health literacy, or self-efficacy to use these 
+tools confidently and correctly in their daily care routine [59, 67]. 
+Recently, several studies suggest that a largely overlooked reason 
+underlying these home-based struggles lies upstream, specifically, 
+during the discharge preparation stage [35, 39, 43, 45]. Poorly exe­
+cuted care transitions from hospital to home can lead to adverse 
+outcomes, such as incorrect treatments, medication errors, and 
+even mortality [50]. For patients who are not able to effectively 
+learn and practice home care procedures or align their expectations 
+with their care team before leaving the hospital, their capacity for 
+self-care at home and the support from providers are often compro­
+mised [38, 67, 100]. However, the limited cognitive load inherent in 
+the fast-paced hospital environment, particularly following a major 
+surgery, often impedes a patient’s ability and cognitive readiness 
+to learn critical tasks for home-based care [1, 16, 67, 99]. 
+We position the discharge preparation stage as a complex 
+socio-technical coordination problem critical to subsequent 
+long-term care quality at home, instead of as a simple informational 
+transaction in the discharge summary. In particular, establishing the 
+patients’ readiness for post-discharge care is an outcome achieved 
+
+
+===== PAGE 3 =====
+Exploring Collaboration Breakdowns Between Provider Teams and Patients in Post-Surgery Care 
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+through collaborative efforts involving multiple provider teams 
+working with the patient [67] during the preparation stage. High-
+quality discharge preparation requires the alignment of shared arti­
+facts (e.g., discharge summary) [6, 27, 81], established routines [25], 
+and temporal alignment across different clinical roles [6, 71]. For ex­
+ample, prior work shows that whether a patient can be discharged 
+on time depends on whether nurses, physicians, and case man­
+agers stay aligned around the same plan [6]. Despite the criticality, 
+the specific socio-technical mechanisms that drive coordination 
+among provider teams and patients during the discharge prepa­
+ration stage remain largely underexplored. Specifically, there is a 
+lack of a grounded understanding of how provider teams coordi­
+nate their workflows and share information critical to the transi­
+tion of care, how provider teams work together with patients to 
+co-construct patients’ readiness for self-care at home, and what 
+coordination breakdowns may occur during the preparation stage. 
+Moreover, the current community lacks understanding of how the 
+effectiveness of discharge preparation influences patients’ self-care 
+at home after discharge, and what design considerations could 
+emerge to support the continuity of care during and after the tran­
+sition of care from hospital to home for surgery patients. 
+To address these gaps, this study investigates the specific socio-
+technical mechanisms during the discharge preparation stage in 
+post-GI surgery as a case. We selected post-GI surgery because 
+the patients face a significant risk of life-threatening complications 
+while managing complex self-care, such as drain and wound man­
+agement. Our work is guided by three research questions: 
+RQ1: How do provider teams coordinate the workflow and infor­
+mation sharing required to prepare GI surgery patients for discharge? 
+RQ2: How do these provider teams interact with patients to align 
+expectations and co-construct readiness for the transition home? 
+RQ3: What design considerations should inform socio-technical 
+systems that bridge the gap between hospital-based discharge prepa­
+ration and home-based recovery? 
+We conducted a qualitative study involving semi-structured in­
+terviews with both GI providers (e.g., surgeons, nurses, nurse man­
+agers) (N=13) and GI surgery patients (N=4). By probing into per­
+spectives from both groups, we connect the provider-side work of 
+discharge preparation with the patient-side experience of transi­
+tioning home and managing self-care. Our findings identified break­
+downs in provider-provider coordination that create fragmented 
+and conflicting surgical patients’ documentation and unclear re­
+sponsibilities (as shown in Fig. 1). These coordination breakdowns 
+between provider teams during discharge preparation directly trans­
+late into inadequate patient preparation, compromising both patient 
+home-based care and the ability of providers to intervene effectively 
+after discharge. In addition, we identified design considerations for 
+sociotechnical systems to support patients’ continuity care from 
+hospital-based discharge preparation and home-based recovery. 
+2 Related Work 
+2.1 Collaboration Between Provider Teams and 
+Patients In Post-Surgery Care 
+In the U.S., patients often get discharged within days after the 
+surgery, and enter a period of heightened vulnerability to life-
+threatening complications (e.g., wound infection, sepsis, and organ 
+failure) [11, 58, 74]. These complications pose significant threats to 
+patient survival and quality of life [93]. For instance, research indi­
+cates that 72.7% of patients develop surgical site infection (SSI) [103], 
+which extends hospital stays and the likelihood of multiple reop-
+erations [78]. Unlike the hospital setting, where patients receive 
+professional post-surgery care, at-home recovery shifts much of the 
+management of care to patients themselves, with many lacking ade­
+quate health literacy to recognize complication-related signals and 
+properly manage their care, such as wound care [3, 36]. Therefore, 
+managing post-surgical recovery cannot be achieved by patients 
+acting alone; rather, it fundamentally depends on ongoing collabo­
+ration between patients and their provider teams, who must work 
+together to monitor recovery, recognize early warning signs (e.g., 
+wound redness or swelling, severe pain, and fever [2]), and inter­
+vene before conditions worsen. 
+Researchers identified multiple challenges in post-surgery care 
+after patients return home. First, physical distance between patients 
+and providers makes it difficult for patients to obtain timely support 
+from providers [19], and for providers to monitor patients’ recov­
+ery progress. Even when patients seek help by calling providers, 
+provider availability is often limited, so early warning signs can 
+go unnoticed. Digital tools (e.g., MyChart [23]) offer a channel for 
+patients to share updates, but their limited usability excludes those 
+with lower digital literacy [91]. Although patients receive instruc­
+tions for self-managing care, these are often generic and fail to 
+address their unique needs [100]. Furthermore, the inconsistent 
+guidance and ambiguous escalation thresholds can contribute to 
+poor recovery outcomes [105]. 
+Given the substantial challenges patients face when transitioning 
+to self-management at home, HCI researchers have investigated 
+the underlying factors contributing to these difficulties. Through 
+interviews and observations with patients during hospitalization 
+and post-discharge, Pollack et al. identified that successful care 
+transitions depend on three critical elements: knowledge, resources, 
+and self-efficacy. They found that discontinuities at both system 
+and individual levels undermine patients’ ability to safely conduct 
+self-care [67]. However, while extensive research has focused on 
+patient challenges during home recovery, the preparatory stage at 
+discharge, when care responsibility transfers from clinical teams to 
+patients, remains significantly underexamined. 
+2.2 Socio-Technical Breakdowns and 
+Interventions During Care Transitions 
+Prior work on care transitions has consistently shown that the 
+post-discharge period is clinically fragile and organizationally frag­
+mented, with reviews documenting high rates of post-discharge 
+errors, suboptimal handovers, and delayed or incomplete discharge 
+summaries between hospital and primary care clinicians [35, 39, 
+45]. Systematic reviews of computer-enabled discharge tools and 
+broader handover interventions suggest that electronic summaries, 
+structured planning, and shared follow-up can improve timeliness, 
+legibility, and completeness of information, but their effects on 
+outcomes such as readmissions and mortality remain mixed and 
+methodologically hard to compare [35, 39, 62]. Qualitative and 
+population-specific studies reveal how these information problems 
+are embedded in messy, cross-setting workflows: transfers between 
+
+
+===== PAGE 4 =====
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+Yao and Zhao et al. 
+nursing homes and emergency departments are described as labor-
+intensive, loosely coordinated, and driven more by institutional 
+routines than residents’ clinical needs, while hospital-to-skilled-
+nursing-facility transitions for people living with dementia are 
+distressing, behaviorally complex, and hampered by systematic 
+under-communication of dementia-related information [29, 55]. 
+Similar patterns appear in transitions from hospital to home 
+health, where communication between hospital and home care 
+providers for older adults is sparse, largely one-way, and charac­
+terized by limited trust, unclear contact pathways, and a striking 
+lack of empirical guidance on how to improve discharge communi­
+cation [43]. Complementing these setting-specific accounts, work 
+on specialty–primary care coordination shows that well-designed 
+documents alone are insufficient without shared expectations, role 
+clarity, and ongoing relationships, underscoring that transitions 
+are socio-technical accomplishments shaped by artefacts, digital 
+systems, and interprofessional collaboration [29, 42, 43, 45, 55]. 
+While prior research has documented the vulnerabilities of post-
+discharge care and the fragmentation of cross-institutional commu­
+nication, it has largely framed ’discharge preparation’ as a transac­
+tional information handoff. This perspective overlooks how multi­
+disciplinary teams and patients collaboratively build the capacity 
+for home-based self-care during the inpatient stay. Consequently, 
+we lack a systematic understanding of how care teams coordinate 
+workflows and information sharing, and how they interact with 
+patients to establish realistic expectations and capabilities for home 
+recovery. These gaps build the foundation for our RQ1 and RQ2. 
+2.3 The Usage of Remote Patient Monitoring 
+and AI Technologies in Post-Surgery Care 
+Remote Patient Monitoring (RPM) is becoming important to sup­
+porting home recovery, which supports healthcare providers to 
+track patients’ recovery progress and intervene when needed [24, 
+56, 84]. Some researchers in the HCI community have explored the 
+potential use of RPM for different patients, such as post-surgery 
+cancer patients [88] and youth concussion patients [102]. Mobile 
+monitoring improves adherence, quality of life, and reduces read­
+missions [18], which extends supervision beyond clinic hours. RPM 
+tools span passive wearables [79], and smart wound-monitoring 
+systems [40]. Some devices, including wearables, can also support 
+patients in self-management [37, 41]. However, health systems can 
+diverge from patients’ at-home realities, which idealize patients’ 
+behaviors clash with their constraints [13]. Moreover, many as­
+sumed that patients have enough motivation and digital literacy, 
+but overlooked the potential information overload, limited access, 
+and communication gaps [9, 92]. Therefore, the shift from passive 
+inpatient care to self-management at home can be difficult [105]. 
+Recent research in HCI and the medical informatics community 
+has focused on integrating AI to support both clinical workflows 
+and patient recovery. For example, combining wearable data with 
+electronic health records allows for the early identification of com­
+plications and readmission risks [96]. Some researchers explored 
+using AI for identifying wound deterioration based on the wound 
+image [4]. Moreover, Large Language Models (LLMs) are increas­
+ingly used to collect patients’ data through conversations, contex­
+tualize patient-generated data for clinical dashboards [21, 33, 51, 
+61, 65, 94, 99], and provide active, empathetic follow-up [26, 101] 
+as well as clinical prediction [46, 97]. 
+Successfully deploying these technologies requires careful inte­
+gration into clinical practice. Research emphasized that AI systems 
+should augment, not replace, clinical deliberation and must be de­
+signed to handle uncertainty and accountability [12, 15, 98, 104]. 
+Besides, systems are evolving to support collaborative sensemaking 
+and intermediate reasoning, such as using counterfactual expla­
+nations to reduce overreliance [48] and creating feedback loops 
+between experts and models [49, 107]. Clinical decision support 
+systems integrate symptom trajectories and physiological trends to 
+fosterunderstanding of patients [96], with recent studies suggesting 
+LLM-based decision systems can function as team members to sup­
+port evaluation of decisions and improve usability and trust [69]. 
+Although these technologies are useful in some clinical settings, 
+there is limited research on design opportunities that support the 
+socio-technical systems bridging discharge preparation and home-
+based recovery. This gap is especially urgent for patients who 
+are fragile with a high risk of life-threatening complications af­
+ter surgery, yet have to manage their own care at home. Therefore, 
+the gap motivates our RQ3. 
+3 Semi-Structured Interviews 
+To investigate the breakdowns among multi-stakeholders during 
+the hospital-to-home transition, we conducted a qualitative study 
+using semi-structured interviews with two primary stakeholders in 
+this process: 13 healthcare providers who specialize in GI surgery 
+and four patients who had recently undergone these procedures. 
+Our research design was guided by the need to uncover coordi­
+nation work among clinical teams and connect it to the lived ex­
+perience of patients managing their recovery at home. This dual 
+perspective gave us a grounded understanding of breakdowns that 
+could occur across different provider teams and patients during 
+discharge preparation and helped identify design opportunities to 
+better support this care transition. 
+3.1 Research Participants 
+We employed a combination of purposive and convenience sam­
+pling to recruit participants. 13 GI providers were recruited from 
+the professional networks of our team’s clinical experts. Our purpo­
+sive sampling was critical for capturing the multiple perspectives 
+of a care provider team that consists of multiple roles and stake­
+holders. Clinical participants are from multiple hospitals within 
+the same large academic medical system. Some worked in general 
+acute-care hospitals, while others worked in hospitals specialized 
+in oncology, including GI cancer care. We recruited surgeons (N=4), 
+inpatient nurses (N=3), outpatient clinical nurses (N=4), and nurse 
+managers (N=2). This variety provided a multi-perspective view of 
+the collaborative work involved during transition. 
+We also recruited four patients who had undergone a major GI 
+surgery within the previous six months. A central argument of our 
+paper is that provider-side coordination failures directly impact 
+patient outcomes. Therefore, our study prioritizes a deep inves­
+tigation of the provider-side work practices, which are currently 
+under-examined. The patient interviews were designed to comple­
+ment this focus by capturing the causative effects of the providers’ 
+
+
+===== PAGE 5 =====
+Exploring Collaboration Breakdowns Between Provider Teams and Patients in Post-Surgery Care 
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+Table 1: Demographics of participants in semi-structured interview. P refers to patients, and CP refers to healthcare providers. 
+Provider ID# 
+Gender 
+Job Title 
+Department 
+Year of Practice 
+CP1 
+Female 
+Nurse Practitioner 
+Surgical Oncology Department 
+7 years 
+CP2 
+Female 
+GI Surgeon 
+Surgical Department 
+6 years 
+CP3 
+Male 
+GI Surgeon 
+Surgical Department 
+15 years 
+CP4 
+Female 
+Nurse Practitioner 
+Surgical Department 
+10 years 
+CP5 
+Female 
+Nurse Practitioner 
+Surgical Department 
+12 years 
+CP6 
+Male 
+GI Surgeon 
+Surgical Oncology Department 
+11 years 
+CP7 
+Female 
+GI Surgeon 
+Surgical Oncology Department 
+8 years 
+CP8 
+Female 
+Nurse Practitioner 
+Surgical Department 
+9 years 
+CP9 
+Female 
+Director of Operations 
+Surgical Department 
+32 years 
+CP10 
+Male 
+GI Surgeon 
+Surgical Department 
+16 years 
+CP11 
+Male 
+GI Surgeon 
+Surgical Department 
+18 years 
+CP12 
+Female 
+Nurse Practitioner 
+Surgical Department 
+20 years 
+CP13 
+Female 
+Registered Nurse 
+Surgical Department 
+14 years 
+Patient ID# 
+Gender 
+Type of GI Disease 
+Age Range 
+P1 
+Female 
+Pancreatic Cancer 
+50-59 
+P2 
+Male 
+GI Stromal Tumor 
+50-59 
+P3 
+Female 
+GI Sarcoma Tumor 
+60-69 
+P4 
+Female 
+Colon and Liver Cancer 
+60-69 
+work and the interaction between patients and providers during the 
+discharge preparation stage in the subsequent patient care when 
+the patient is at home. Table 1 provides a detailed overview of par­
+ticipant demographics, their roles, and their clinical experience. The 
+study was conducted in the U.S., and all participants were living in 
+the U.S. at the time. The study was reviewed and approved by the 
+Institutional Review Board at the first author’s institution, and all 
+participants provided informed consent. 
+3.2 Study Procedure 
+We conducted semi-structured interviews via Zoom, with each 
+session lasting approximately 30 to 45 minutes to accommodate 
+the demanding schedules of providers. All interviews were audio-
+recorded and transcribed for post-study analysis. We designed 
+two interview protocols for care providers and patients. For care 
+providers, we began by asking providers to recall a recent ex­
+perience when they had a patient who developed post-operative 
+complications after GI surgery. By grounding the discussion in this 
+concrete case, we can ask follow-up questions about team composi­
+tion and coordination, communication breakdowns, and challenges 
+of remote monitoring after the patient went home. We then probed 
+deeper into the creation and use of artifacts like discharge sum­
+maries and the difficulties of cross-team communication. Although 
+these technologies are useful in clinical settings [99, 102], little 
+work examines how to support fragile, high-risk patients as they 
+transition home and must manage their own care. Thus, our inter­
+view protocol included questions to serve as a probe to explore the 
+applicability of existing technology proposals to continuity-of-care 
+work in post-GI surgery to better answer RQ3. 
+For patients, we centered the interview on their experience 
+of transitioning home and after discharge. Each session with pa­
+tients lasted about 60 to 90 minutes. We ask follow-up questions 
+primarily about challenges and needs related to following discharge 
+instructions, managing their daily care, dealing with symptoms, 
+seeking help from providers, and collaborating with providers and 
+their caregivers. To explore needs and design opportunities around 
+technologies, such as wearables and CAs, we used three storyboard 
+scenarios as conversational probes to help patients better under­
+stand the functions of these technologies. Each scenario in the 
+storyboard, corresponding to one technology, was designed based 
+on insights from prior studies [96, 99, 101]. The first storyboard il­
+lustrated a voice-based assistant that checks on the patient’s health 
+daily and allows patients to verbally report symptoms and self-care 
+activities. The second storyboard depicted wearable sensors that 
+continuously track physiological indicators and trigger alerts. The 
+third storyboard presented a mobile health app for sending wound 
+images, messaging providers, and scheduling appointments. The 
+storyboard’s goal was to support patients’ understanding of these 
+innovative technologies, rather than to validate the storyboard’s 
+scenarios. Moreover, we discussed with them any of their concerns 
+about these technologies. 
+3.3 Data Analysis 
+To protect privacy and align with the IRB, we reminded all partici­
+pants at the beginning of each interview not to disclose any person­
+ally identifiable information, such as names of care providers, pa­
+tients, and specific institutions. All interviews were audio-recorded 
+and transcribed verbatim with participants’ prior consent. We then 
+analyzed the transcripts adhering to the six phases of reflexive 
+thematic analysis (RTA) [10], treating analysis as an ongoing, inter­
+pretive, and researcher-involved process. Before formal coding, the 
+research team read through all transcripts multiple times to become 
+familiar with the data and wrote initial analytic memos to capture 
+early impressions. We then generated inductive, open-ended codes, 
+
+
+===== PAGE 6 =====
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+Yao and Zhao et al. 
+attending to segments that spoke to participants’ experiences. We 
+coded for both semantic (explicit) content and latent (underlying) 
+concepts. Codes were not derived from a fixed a priori coding frame 
+but evolved through collapsing, splitting, and renaming. The team 
+met regularly to review codes and cluster them into candidate 
+subthemes. We utilized thematic maps to visually organize these 
+clusters and explore relationships between varying codes. Through 
+reflexive discussions on how our positionalities shaped the data, 
+we iteratively refined the thematic maps. We moved back and forth 
+between the full dataset and the emergent structure, checking if 
+themes and subthemes coherently captured patterned meanings. 
+We revised boundaries and definitions until we established a final 
+set of themes. Finally, we synthesized the findings. We compared 
+and contrasted themes across patient and provider participants to 
+identify shared patterns and salient differences; these comparisons 
+structure the findings reported in this paper. 
+4 Findings 
+Our analysis of interviews with GI surgery providers and patients 
+reveals a series of breakdowns in the hospital-to-home care transi­
+tion. These breakdowns are not isolated incidents but are rooted 
+in systemic issues of coordination, communication, and a funda­
+mental disconnect between the well-monitored and maintained 
+environment of the hospital and the complex realities of patients’ 
+homes. We present our findings in three parts. First, we described 
+the coordination of workflows and information sharing among 
+GI providers, the breakdowns during the discharge preparation 
+(Section 4.1, which answered RQ1. Second, addressing RQ2, we 
+examined the interactions between GI providers and patients as 
+they align expectations, co-construct readiness for the transition 
+home, as well as the unexpected challenges in self-care caused by 
+unreadiness for discharge 4.2. Lastly, we identified design considera­
+tions, including both opportunities and concerns, for sociotechnical 
+systems to support hospital-based discharge preparation as well as 
+home-based recovery (Section 4.3) to answer RQ3. Figure 1 illus­
+trates the current clinical workflow for providing care to post-GI 
+surgery patients across hospital and home settings, as well as the 
+main points of breakdown. 
+4.1 The Coordination Between Different 
+Provider Teams and Information Sharing 
+for Preparing GI Patients for Discharge 
+4.1.1 Discharge Artifacts That Fail as Boundary Objects Undermine 
+Cross-Team Coordination. Supporting post-GI surgery recovery 
+requires coordination across a fragmented specialty chain: surgeons 
+and inpatient nurses manage the acute operative phase, while a 
+distinct team of outpatient nurses and wound care specialists must 
+interpret that care plan weeks later without having witnessed the 
+surgery. In the inpatient setting, discharge planning for GI patients 
+is particularly dense, requiring surgeons to dictate precise protocols 
+for drains, ostomy appliances, and dietary restrictions into the EMR, 
+details that are critical for survival but easily mistranscribed. 
+Importantly, patient discharge instruction is a patient-facing 
+document, whereas the after-visit summary and consult notes are 
+clinician-facing. Participants emphasized that, in practice, outpa­
+tient nurses often use the discharge instruction to go through the 
+important items that patients need to keep in mind when managing 
+care at home. As CP9 explained, the discharge instruction functions 
+as “kind of like the source of truth for getting a patient ready to go 
+home”. As for the after-visit summary, it includes information, such 
+as patients’ surgical-related information and recovery plan, acts as 
+a boundary object [81] (i.e., shared artifacts help people cooperate 
+without consensus), documented in the EHR for other providers to 
+quickly understand patients’ health conditions when they need to 
+provide patient care. 
+“Nurse, practitioners or physician assistants are the 
+ones who write the discharge summaries... That note, 
+then gets co-signed by the attending, who perform the 
+surgery.” (CP5) 
+However, outpatient nurses reported that these documents are 
+often flawed, containing inaccuracies, omissions, or contradictions 
+that disrupt their workflow. Outpatient nurses reported that errors 
+in the summary, such as listing a drain as "removed" when it is still 
+present, or citing incorrect medication dosages, create immediate 
+safety risks when they attempt to execute a care plan based on 
+flawed data. For example, they often observe conflicting informa­
+tion in the patient visit summary. Because outpatient providers 
+were not involved in the inpatient care process, nor in creating 
+these documents, they find it very difficult to validate the correct in­
+formation. As a result, outpatient providers often make significant 
+articulation work, spending time trying to contact the inpatient 
+team for clarification. However, the reconciliation is often unsuc­
+cessful. The surgeons are often extremely busy with surgeries and 
+hard to reach at times, and even if they get a chance to meet, the 
+surgeons often forget the details of the patient’s medical history, 
+including the surgical date and the type of surgery, because patients 
+and providers may not have met for months. 
+“...but sometimes, you know, you might find some er­
+rors on the avs (the after visit summary), or maybe the 
+patient says, Oh, I’m not on that medication anymore, 
+you know.” (CP9) 
+These breakdowns point to a need for documentation integrity 
+checks and cross-team retrieval that surface contradictions early. 
+Inpatient and outpatient sub-teams are structurally separated but 
+have to coordinate to provide post-surgery patient care. Reaching 
+back across teams is often impractical: when outpatient staff “call 
+into the hospital and ask to speak to the resident on service... the 
+problem is... that resident isn’t working today” (CP9). Even within 
+the same clinic, layered triage can slow escalation of patients’ in­
+formation, as CP3 mentioned that “usually the calls go to an RN... 
+and then the nurse will make a decision about... what things they can 
+comfortably take care of ”. 
+“So as an outpatient clinical nurse, basically, what we 
+did was like triage phone calls or messages that came 
+into the inbox... We would triage those messages, and 
+we would send those on in like an S Bar format to the 
+provider.” (CP13) 
+During this coordination, the patient visit summary, often ex­
+pected to be a boundary object, may have inaccurate or lack in­
+formation to carry a shared understanding about patients’ health 
+conditions. The flaws lead to outpatient nurses being forced into 
+
+
+===== PAGE 7 =====
+Exploring Collaboration Breakdowns Between Provider Teams and Patients in Post-Surgery Care 
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+articulation work (e.g., spending a lot of time to confirm the accu­
+racy of information) to reconcile inconsistencies. However, it can 
+be hard to reconcile inconsistencies when outpatient nurses are 
+urgently needed. Outpatient teams are responsible for providing 
+proper care based on the patient’s visit summary. However, they 
+often lack reliable ways to verify the accuracy of the decisions (e.g., 
+meditation use) on the patient visit summary. Based on this finding, 
+we move beyond simply identifying these errors to analyze their 
+specific nature in GI surgery, such as listing a drain as "removed" 
+when it is still present or citing incorrect dosages, and their sys­
+temic causes, which stem from surgeons dictating dense protocols 
+into rigid EMR templates that are easily mistranscribed. Crucially, 
+we demonstrate the consequence casuing by the failed boundary 
+objects, forcing outpatient nurses into invisible "articulation work" 
+to reconcile data and creating immediate safety risks. 
+“I always want somebody to double-check me. So if I 
+have, if I can have technology double-check me, then. 
+I think that would be an easy workflow if it was there 
+to in just from a nursing perspective. Okay, here’s my, 
+here’s my abs. Let me have technology double-check me. 
+Are there any things that it caught? Okay, looks good 
+to me. Let’s let me move on, whatever, I mean, I feel like 
+that could be worked into a workflow.” (CP9) 
+4.1.2 Resource Scarcity and Layered Triage Slow Provider Coordina-
+tion and Disrupt Post-Surgery Care. The aforementioned challenges 
+are compounded by systemic issues within healthcare organizations 
+that further impede timely response to complications. A recurring 
+friction in GI recovery stems from the incompatibility between 
+the high-touch requirements of managing abdominal wounds and 
+ostomies, and the low-touch, resource-scarce structure of standard 
+outpatient follow-up. Many institutions lack the personnel to con-
+duct proactive remote monitoring of patients after discharge, such 
+as a follow-up phone call, since personnel are "a very expensive 
+resource", as CP2 mentioned. Unlike specialized or well-resourced 
+centers—such as cancer institutes that can afford routine follow-up 
+calls, a few providers (CP2, CP7, CP11) noted that many general 
+hospitals must rely on patients to self-report symptoms or initiate 
+contact when complications arise. As a result, this reactive approach 
+creates delayed feedback loops, placing dual responsibility on pa-
+tients to both recognize problems and successfully navigate the 
+clinic’s communication channels. 
+“So their (providers) ability is very limited frankly, to re-
+ally take care of these patients or spend a lot of time with 
+these patients, because they are spread thin.” (CP10) 
+Even when patients do reach out, the process of triaging informa­
+tion to the appropriate provider proves slow and uncertain due to 
+two structural barriers. First, general triage nurses frequently lack 
+the specific wound or drain care training required to distinguish 
+between normal post-operative inflammation and signs of deep or­
+gan space infection, necessitating escalation. However, identifying 
+the appropriate provider contact is complicated by the fact that 
+many providers are already occupied with in-clinic responsibilities. 
+Second, even when nurses know whom to escalate to, communi­
+cation must pass through multiple intermediaries. For instance, 
+a nurse may forward a concern to a specialist’s nurse, who then 
+relays it to the specialist when available. While this layered system 
+is designed to manage workload distribution, it actually produces 
+redundancy and prolongs the time before patients receive expert 
+attention. Sometimes, patients do not even know when or if they 
+will receive a response from their providers. 
+“I don’t recall or see any notes where they (providers) 
+give a timeframe on when that would be responded to 
+[the patients]. ” (CP2) 
+These structural dynamics become particularly evident in wound 
+monitoring practices. Providers (P2, P6, P10) emphasized that wound 
+appearance is a critical marker of recovery and potential complica­
+tions. To support remote monitoring, some patients attempt to send 
+photographs through patient portals like MyChart. However, the 
+visual complexity of GI surgical sites renders patient-generated pho­
+tography largely illegible without clinical lighting or precise angles. 
+Since nurses cannot reliably interpret these photographs, they must 
+forward them to physicians. In many cases, physicians ultimately 
+determine that the images remain inconclusive and instruct patients 
+to return to the clinic for in-person evaluation. This cycle creates 
+a double inefficiency: surgeons must waste time deciphering am­
+biguous images of abdominal sites, only to eventually default to an 
+in-person visit to palpate the wound or assess depth—assessments 
+that 2D images cannot capture. 
+“Yeah, like too close, or you, too close, really grainy, 
+couldn’t tell whether the redness at the incision site was 
+actually like a darker pink or red. really hard to tell 
+[what’s the condition of the wound]. ” (CP4) 
+This case reveals how distributed clinical work becomes under­
+mined by the intersection of resource scarcity and organizational 
+redundancy. Prior CSCW studies of healthcare have examined coor­
+dination breakdowns in high-resource environments, often focus­
+ing on intra-professional communication or information systems 
+integration. The GI post-surgery context surfaces a more visceral 
+dimension: how fragile communication infrastructures fracture 
+under the weight of complex, fast-changing physiological recov­
+eries that require visual and tactile assessment rather than just 
+data reporting. Our analysis shows that resource constraints and 
+organizational layering combine to create significant inefficiencies, 
+where each handoff compounds delays instead of fostering coordi­
+nation. This extends CSCW understandings of distributed care by 
+foregrounding the structural and infrastructural barriers that arise 
+when specialized knowledge must be mobilized across fragmented 
+teams without reliable, proactive monitoring systems. 
+4.2 Patient-Provider Interaction for Aligning 
+Expectations and Co-Construct Readiness 
+for the Transition Home 
+During discharge preparation, GI providers rely heavily on a single, 
+dense instructional encounter. CP2 and CP9 explained that nurses 
+meet with patients and their family members to walk them through 
+the discharge instruction document. In this session, nurses highlight 
+the key tasks patients must manage at home—such as wound care, 
+drain management, and pain control—and clarify symptoms like 
+fever, vomiting, or new drainage that may require contacting the 
+care team. When patients raise questions or note inconsistencies 
+
+
+===== PAGE 8 =====
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+Yao and Zhao et al. 
+(e.g., medication lists that do not match their current regimen), 
+nurses address them while reviewing the paperwork (CP9). This 
+one-time explanation serves as the primary educational moment 
+before patients leave the hospital, shaping their understanding of 
+what to expect and how to manage recovery at home. For high-risk 
+cases in which patients are unlikely to manage complex tasks such 
+as tube care or dressing changes independently, providers arrange 
+for visiting nurses or skilled nursing facilities to bridge the gap. 
+“The nurse will actually print out the discharge instruc­
+tions. Then they highlight and circle like the different 
+key areas, and they go over it with the patient and their 
+family while they’re there in the hospital. ” (CP2) 
+4.2.1 The Disconnect Between Passive Discharge Preparation and 
+the Active Management Affected by the Lived Reality of Home. The 
+transition from hospital to home represents a profound challenge 
+for most GI surgery patients. This transition is defined by a dra­
+matic shift in responsibility: while providers control and monitor 
+all aspects of care inside the hospital, patients are suddenly tasked 
+with maintaining clinical sterility for complex abdominal drain care 
+within their own unadapted living spaces. A central feature of many 
+GI surgery recoveries is the use of surgical drains to prevent fluid 
+buildup and enable close monitoring of healing. 
+During hospitalization, these devices are managed exclusively by 
+clinical staff. However, before discharge, the burden of care rapidly 
+transfers to patients and their families. Nurses and physicians at­
+tempt to bridge this gap with hands-on instruction, requiring pa­
+tients to demonstrate competence before discharge. As CP1 put it, 
+“they (patients) have to do it in the hospital before they can go home, 
+kind of like an evaluation, that they are doing it correctly.” Providers 
+actively encourage family participation during these sessions, rec­
+ognizing that greater exposure increases the chances of success at 
+home. The expectation from care providers is clear: patients have 
+to replicate the same drain care procedures, such as squeezing and 
+pulling along the drain tube to clear blockages, without support. 
+However, GI patients often failed to translate into reliable ex­
+ecution once stripped of the clinical infrastructure and oversight 
+available on the ward. GI providers described situations where pa­
+tients, despite demonstrating competence at discharge, failed to 
+maintain proper drain care after leaving the structured environment 
+of the hospital. Some patients never change the drain until the next 
+clinical visit, as CP1 described: “even though we’re instructing them 
+(patients). Sometimes they come back into the office 2 weeks later, 
+and they’ve never changed the dressing, and it’s soaking wet.” The 
+gap suggests just-in-time, symptom-aware guidance that adapts 
+procedures to home constraints. 
+Beyond drain care, many patients are also asked to perform self-
+measurement tasks at home, such as tracking food intake, recording 
+bowel movements, monitoring blood pressure, checking vital signs, 
+or weighing themselves. Compared to the technically demanding 
+routines of drain care, these forms of self-monitoring might ap­
+pear simpler. However, in the context of GI recovery, even these 
+seemingly simple recording tasks proved physically demanding, as 
+the logistics of gathering data conflicted with the patients’ limited 
+mobility and need for rest. As PP1 noted, recording and interpret­
+ing health data felt burdensome, especially when combined with 
+post-operative discomfort, limited household resources, or a home 
+environment that is poorly suited to recovery. The hospital’s de­
+sign, which places supplies within arm’s reach, does not carry over 
+to the home setting, creating a context where the simple act of 
+retrieving a logbook becomes a painful physical hurdle due to the 
+GI surgery. As a result, the transition exposes a gap: what seems 
+straightforward under supervision can break down quickly under 
+real-world conditions, leading to adverse events such as infections 
+or emergency readmissions. 
+“Well, I mean, you know, the challenges are, you know, 
+unless you can have all that right beside your chair, 
+or your bed, or, you know, so. . . you gotta record that 
+stuff, like, morning, noon, and night. So you constantly 
+happen to move the stuff with you, or. . . or go to, you 
+know, whatever room it’s in to do it all. And like I said, 
+if you’re not feeling good, and you’re not. . . you know, 
+getting up and down is very painful at first. You just 
+don’t want to get up and go do that.” (PP1) 
+Our analysis identified that self-care is obstructed by the spe­
+cific somatic reality of post-GI surgery, where severe core muscle 
+soreness physically prevents the movements required to inspect 
+wounds or manage drains. Three patient participants described 
+how sore muscles made it difficult to move, get out of bed, or even 
+reposition themselves, yet post-surgery care frequently demands 
+mobility for activities such as wound inspection, drain maintenance, 
+and self-measurement. The expectation to perform these tasks of­
+ten conflicts with the lived experience of acute postoperative pain, 
+fatigue, and limited mobility. Despite this, provider training during 
+discharge rarely addresses how to manage care in the presence of 
+these symptoms. This oversight means that patients are often un­
+prepared for the reality of managing their care while symptomatic. 
+For example, while still in pain, a patient may interpret discomfort 
+as a signal to rest, which can discourage them from performing 
+tasks such as changing dressings or recording vital signs. 
+Discharge education typically focuses on the mechanics of the 
+procedure, neglecting the contextual strategies needed to perform 
+these tasks while managing acute abdominal pain and restricted 
+torso mobility due to GI surgery. The lack of guidance on how to 
+adapt care routines when experiencing symptoms reduces patients’ 
+confidence and increases their anxiety about self-management. 
+When PP2 was told at discharge that the next clinic visit would 
+be in a month, he was worried about handling problems on his 
+own and was not ready for home self-care. In contrast, PP1 had 
+previous surgical experience and took steps to prepare her home 
+environment before discharge. For example, she installed a grab 
+bar in the bathroom and modified her bed, which increased her 
+confidence and made it easier to manage post-discharge routines. 
+“When I was discharged, it was like, we’ll see you in a 
+month. The surgeon, and the surgeon was, like, super 
+high confident, like, yep, we’ll see you in a month. And I 
+remember at the time, I was like, that seems like a long 
+time from now... You know, there felt like there needed 
+to be some things to check inter, you know, in between 
+the time, and meeting back with them.” (PP2) 
+The inadequacy of preparation leads to a large proportion of pa­
+tients ending up requiring unplanned home health nursing, skilled 
+nursing facilities, or other forms of professional support, especially 
+
+
+===== PAGE 9 =====
+Exploring Collaboration Breakdowns Between Provider Teams and Patients in Post-Surgery Care 
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+when the complexity or frequency of care exceeds what families can 
+manage. Previous studies have reported that discharge instructions 
+often lack personalized information to support effective patient 
+care at home. Our findings indicate that addressing challenges in 
+post-discharge care requires more than revising written instruc­
+tions. Discharge preparation for self-care is vital to closing the gap 
+between hospital and home. 
+4.2.2 The Importance of Early Caregiver Involvement in Preparing 
+for Discharge Readiness and the Influence of Relational Dynamics 
+on Patient Recovery. While caregivers were not interviewed due to 
+the study’s scope, both patients and GI providers described family 
+members as essential informal caregivers who must engage before 
+discharge. Providers noted that time pressure limits how much 
+tailored preparation they can offer, which leads to instructions that 
+emphasize broad precautions rather than guidance grounded in 
+the patient’s living context. Many patients return home with se­
+verely limited mobility, which makes tasks that seem simple (e.g., 
+moving devices or walking to record vital signs) difficult or impos­
+sible. The challenge is inseparable from the material constraints of 
+the home, where restricted mobility and limited physical support 
+infrastructure complicate even the most routine activities. 
+To address these challenges, early caregiver involvement is essen­
+tial. Multiple clinicians emphasized that integrating caregivers into 
+the educational process earlier significantly improves outcomes. As 
+P6 noted, “We like to have the family members also present. I think 
+it helps to have more people hear it, the usually the more successful 
+it is”. Furthermore, feedback from family members regarding their 
+own capacity to provide care directly influences clinical decisions. 
+Caregivers often identify limitations in their ability to assist dur­
+ing the discharge planning phase. P6 observed that “sometimes 
+the family members can tell you immediately, like, I won’t be able 
+to do this,” referring to tasks such as wound care. This admission 
+forces the medical team to arrange for external support, such as 
+home health aides or skilled nursing facilities, prior to the patient 
+leaving the hospital. In many cases, this external support is a rigid 
+requirement for discharge, with P6 estimating that “probably 50% 
+of the time, if not more.” 
+In some cases, caregiver involvement begins even before surgery. 
+PP1 described how she and her husband prepared for her transi­
+tion in advance. As her primary caregiver, he joined pre-surgery 
+discussions with physicians, who explained that her mobility and 
+self-care abilities would be compromised after discharge. Together, 
+they developed an adaptation plan and installed assistive devices at 
+home to support bathing and daily routines before she underwent 
+GI surgery. As a result, her return home was relatively smooth 
+because the domestic environment had already been adapted to her 
+needs. This positive deviation shows how early, active caregiver 
+participation can eliminate barriers that many other patients later 
+face. It also shifts the temporal focus of transition work. While 
+prior literature often situates support and resource management 
+during or after the transition [67], this case demonstrates that the 
+pre-surgical phase is a critical window for discharge preparation. 
+“My husband and I are pretty good at being prepared 
+for recovery, so we have, like, the walker, the handles, 
+like, by the toilet, we had already redone our bathroom 
+and have handles in the shower, along with a seat, so 
+we were all prepared for that, but it all came in very 
+handy...So that was definitely helpful to have all that 
+in place before I came home.” (PP1) 
+However, while caregivers play a structural role in recovery, 
+the quality of the patient–caregiver relationship can profoundly 
+shape home care. PP4 noted that although his wife was support­
+ive, his relationship with his 19-year-old daughter became openly 
+hostile during his post-surgical and chemotherapy recovery. She 
+blamed him for “bringing cancer on himself,” yelled at him for ordi­
+nary behaviors like chewing or breathing too loudly, and created 
+an environment where, as he said, “it would be a lot easier if my 
+daughter wasn’t there.” Instead of providing comfort or help, the 
+family dynamic turned shared spaces into stressors and pushed 
+him toward isolation. Although he considered himself “psycholog­
+ically very strong,” he still said he was “pretty much by myself,” 
+given his wife’s 80-hour workweeks and his daughter’s antagonism. 
+This case illustrates that caregiver–patient conflict does not just 
+affect mood; it determines whether the home can function as a 
+supportive recovery setting at all. Together, these findings compli­
+cate prior HCI work that often implicitly treats family members as 
+supportive components of the care infrastructure [28, 64], and may 
+overlook the influence of overtly unsupportive family members 
+during patients’ recovery process. 
+4.2.3 Misaligned Symptom Understanding and Digital Barriers Re­
+duce the Discharge Readiness. GI providers reported that complica­
+tions after a GI surgery are their common and significant concern. 
+These complications can manifest through behavioral signals (e.g., 
+inability to tolerate food), physiological signals (e.g., fever), and 
+wound-related signals (e.g., swelling or bleeding). To reduce the 
+risk of developing complications, CP11 emphasized the importance 
+of early collection of these signals. To collect these signals after 
+patients’ discharge, hospitals often rely on follow-up calls. 
+However, providers noted that these calls are resource-intensive 
+and not always feasible. Even when nurses do make calls, it can be 
+difficult to assess a patient’s real condition. Our analysis identifies 
+two primary mechanisms driving this difficulty. The first is the 
+failure to align expectations between patients and GI providers 
+regarding self-care standards after a GI surgery. For example, CP13 
+explained that when a patient claims they are drinking "enough," she 
+needs to verify the exact amount because the patient’s expectation 
+of what constitutes "enough" often fails to align with clinical goals. 
+Moreover, CP2 reported that it can be difficult to accurately assess a 
+patient’s surgical wound condition based solely on patients’ verbal 
+descriptions, as she noted that “patients are unreliable at describing 
+their wounds”. Even if patients can take pictures of the wound and 
+upload them to the patient protocol, the quality of the image is 
+often not good enough for assessment. Consequently, the burden 
+of identifying abnormal signals shifts heavily to patients, who are 
+expected to initiate contact through calls or patient portals. 
+“The timing makes a huge difference. It makes a differ­
+ence from when you can intervene and help them and 
+potentially avoid another admission or an emergency 
+room visit.” (CP11) 
+For better support of patients’ self-care at home, some GI providers 
+provide their numbers and online medical protocols to patients for 
+
+
+===== PAGE 10 =====
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+Yao and Zhao et al. 
+reaching out. However, patients still face several challenges that 
+hinder their ability to report health concerns promptly. First, pa­
+tients are often unaware of their inability to distinguish between 
+routine post-operative symptoms and abnormal complications. As 
+CP11 noted, patients might dismiss significant post-operative pain 
+as "normal," which can delay necessary intervention. This finding 
+is substantiated by patient accounts, which reveal a fundamental 
+difficulty in calibrating the severity of their own symptoms. On 
+one hand, patients often normalize potential warning signs. For 
+instance, PP4 viewed severe pain simply as an inevitable part of 
+the post-surgical experience and focused solely on requesting pain 
+medication rather than questioning the source of the discomfort. 
+Conversely, PP2 experienced anxiety over benign healing processes, 
+unable to determine if minor redness around the wound indicated a 
+routine occurrence or a serious complication. This finding aligned 
+with what CP11 mentioned that “patients may experience that (pain) 
+even outside of the recovery period of an operation, so they might not 
+think it’s of significance, when, in fact, it might be of significance 
+after the surgery”. Furthermore, when GI providers explicitly align 
+expectations regarding physical restrictions, such as heavy lifting, 
+patients often struggle to adhere to these boundaries in practice. We 
+observed instances where patients, despite knowing the prohibition 
+on lifting, inadvertently exerted themselves, which led to wound 
+rupture and subsequent hospital readmission. 
+“Patients may experience that (pain) even outside of 
+the recovery period of an operation, so they might not 
+think it’s of significance, when, in fact, it might be of 
+significance after the surgery.” (CP11) 
+Even when patients recognize an abnormal signal and want to 
+reach out to their GI providers, technology friction can block re­
+porting. As CP2 mentioned, many patients, especially older adults, 
+struggle to start using hospital portals (e.g., MyChart), with diffi­
+culty remembering passwords to log in, which makes digital report­
+ing effectively inaccessible. Moreover, PP3 and PP4 mentioned that 
+they were reluctant to use mobile applications. This reluctance did 
+not originate upon discharge; rather, it reflected a long-standing 
+lifestyle preference. PP3 explicitly stated that “If you’re talking to 
+my demographic of 60-plus 60 years old plus. We might not be so into 
+using apps....I would love to get rid of my phone, period”. 
+Despite these established habits, the post-discharge protocol re­
+lies on phone-based portals for symptom checking, such as sending 
+a wound image. At the moment, patients were physically exhausted 
+and mobility-impaired; they had to adopt interaction patterns they 
+disliked. Consequently, routine digital tasks can compound their dis­
+tress, converting simple interface navigation into a significant cog­
+nitive burden during their most vulnerable recovery phase. When 
+health resources are locked behind cumbersome interfaces, GI pa­
+tients can be excluded from the care they expect. These barriers 
+call for low-friction symptom capture and channel access that work 
+for surgical patients. 
+“A lot of times, they want things simple... Some of our 
+patients are older and don’t want to do anything that’s 
+digital.” (CP12) 
+These findings exposed a critical gap in collaborative alignment 
+between provider expectations and patient realities at home. Specif­
+ically, the study highlights a novel dimension of situational impair­
+ment. The specific temporal window where physical exhaustion 
+compels patients to revert to established habits (e.g., avoiding tech­
+nology) directly clashes with discharge protocols that demand the 
+adoption of new digital behaviors. Consequently, insufficient prepa­
+ration is not just a lack of medical education, but a failure to design 
+care infrastructures that respect the ’bandwidth constraints’ of re­
+covering bodies and the established digital boundaries of post GI 
+surgery patients, especially for older adults. 
+4.3 Design Opportunities for Sociotechnical 
+Systems to Bridge the Gap Between 
+Hospital-Based Discharge Preparation and 
+Home-Based Recovery 
+4.3.1 Need For Context-Aware and Coordinated Technologies to 
+Capture Real-Time Contextual Signals to Support Post-Surgery Care. 
+Our interviews revealed that providers share patients’ concerns 
+about post-discharge care, specifically regarding the high risk of 
+complications that could lead to readmission. Due to the high risk of 
+complications, several providers (CP2, CP6, CP7, CP11) expressed 
+a strong interest in AI-based tools for risk prediction. However, 
+the mere presence of an AI risk score for the high-risk patientsis 
+insufficient, which aligns with the previous HCI studies [14, 96, 
+107]. One participant (CP10) described an existing AI-powered 
+readmission risk score that is available to them at discharge. This 
+tool has seen little adoption because it falls short of clinical needs. 
+The primary criticism is its opacity; the single score can not lead to 
+any actions. Providers argue that prediction features must highlight 
+key symptoms contributing to complications. 
+Furthermore, an effective prediction feature may also highlight 
+the key symptoms or factors contributing to the complications. For 
+instance, if a model predicts a high risk of dehydration, it should also 
+identify the correlated symptoms and suggest targeted interven­
+tions, such as a revised fluid intake plan. This granular information 
+could support care providers in their critical clinical judgments at 
+discharge. On the one hand, care providers need to ensure a patient 
+is in a stable health condition and capable of managing their care at 
+home before discharge. On the other hand, there are institutional 
+pressures to manage bed capacity and reduce the average length 
+of stay. As CP13 stated, patient turnover is very fast; patients can 
+be discharged just one or two days after surgery to meet the goal 
+of reducing patients’ length of stay in the hospital. Therefore, de­
+tailed and actionable AI features can be a crucial resource for care 
+providers to justify decisions and advocate for the patient’s safety. 
+“Unless you tell me what I can do to minimize the risk 
+of admission. I’m going to send this patient home be­
+cause I’m being judged both on readmission rates and 
+also on length of stay. So you can’t really just because 
+I’m getting that information that they are higher risk 
+for readmission. I can’t just keep them in the hospital.” 
+(CP10) 
+However, current AI support technologies are not yet available 
+at discharge, and patients continue to face multiple challenges in 
+
+
+===== PAGE 11 =====
+Exploring Collaboration Breakdowns Between Provider Teams and Patients in Post-Surgery Care 
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+managing their care at home. To bridge this gap, participants in­
+creasingly advocate for home monitoring through wearables and 
+Conversational agents (CAs). They view wearables as optimal for 
+capturing physiological parameters, including heart rate, temper­
+ature (CP7), and sleep patterns (CP6). Meanwhile, CAs can sys­
+tematically collect structured symptom reports (e.g., pain, eating, 
+nausea) while helping differentiate normal variations from con­
+cerning signals. Nevertheless, participants emphasized concerns 
+about data overload. Simultaneously, participants highlighted the 
+burden of excessive data presentation. CP2 and CP6 specifically 
+advocated for systems to display only abnormal findings rather 
+than comprehensive data streams to minimize time investment 
+and cognitive overhead. Furthermore, when device anomalies ap­
+pear in isolation without cross-device integration, clinicians lack 
+sufficient contextual information to assess whether patients are 
+experiencing genuine complications or benign variations. As CP3 
+explained, elevated heart rate exemplifies this ambiguity. It could 
+indicate pain (e.g., suggesting complications) or simply normal 
+activity. Therefore, monitoring systems must coordinate across de­
+vices and capture contextual information when anomalies emerge. 
+For instance, when wearables detect heart rate spikes, a CA could 
+immediately ask the patient about concurrent activity, pain, dizzi­
+ness, and anxiety levels. Presenting an anomaly alongside this 
+time-aligned context transforms an ambiguous data point into a 
+meaningful insight. This integrated approach is necessary to move 
+beyond simple data collection and toward systems that effectively 
+support clinical sensemaking. 
+“So kind of joining heart rate data with some of those 
+types of things might give you a better idea of their 
+hydration status and their nutrition and things like 
+that.” (CP3) 
+To better support care providers in double-checking the sum­
+mary, CP9 noted that AI could help care teams by automatically 
+double-checking the accuracy of patient visit summaries, thereby re­
+ducing workload while improving reliability. This stands in contrast 
+to much of prior HCI research, which has traditionally emphasized 
+human validation of AI outputs [102, 108]. 
+4.3.2 Bridging the Home-Clinic Gap Through Low-Burden Sensing 
+and Pragmatic Voice Interaction. Building on the patient partici­
+pants’ unawareness and uncertainty about abnormal symptoms, 
+described in Section 4.2.3, participants emphasized the need for 
+active, real-time monitoring to differentiate normal recovery from 
+complications. Specifically, P2 identified wearables as a primary 
+mechanism to track physiological indicators, including tempera­
+ture, pulse, sleep patterns, breathing patterns, and heart rate. These 
+metrics are critical in post-GI surgery care as they often serve as 
+early warning signs for severe GI complications, such as internal 
+bleeding. Moreover, P1 located the primary value of wearables in 
+their capacity for passive data collection. By automating measure­
+ment, these devices eliminate the need for physical movement, 
+which is a frequent source of post-surgical pain. Given this height­
+ened sensitivity, P1 framed physical comfort as a non-negotiable 
+design constraint. P2 echoed this, arguing that because patients 
+already grapple with significant somatic discomfort, the technology 
+must not introduce secondary physical irritation. She specifically 
+contrasted adhesive patches with rigid commercial smartwatches, 
+favoring the former. The flexible form factor of a patch aligns with 
+the physical reality of recovery, whereas rigid hardware becomes 
+intrusive during prolonged rest. 
+“Well, because that (wearables) is kind of an automatic 
+thing, you don’t have to, like, really stop and do that. It 
+kind of does it for you, so it’s an automatic thing... they 
+want you to record things, like your body temperature, 
+your weight, your blood pressures, your sugar.... when 
+you’re not feeling good, it’s just not something you want 
+to do...getting up and down is very painful at first. You 
+just don’t want to get up and go do that.’ (PP1) 
+While wearables have the ability to monitor physiological met­
+rics and capture any abnormality, it is hard for them to capture 
+the condition of surgical wounds. As we mentioned in Section 4.1, 
+patients’ symptom reports need to be along with their wound im­
+age to allow GI providers to comprehensively assess the wound 
+condition. However, due to the fact that patients’ self-report image 
+quality is low, P1 noted that it would be beneficial if a technology 
+could actively assess image quality at the point of capture. By pro­
+viding real-time guidance on lighting and focus, the technology 
+could ensure GI providers receive clinically useful data without 
+waiting for patients to repeatedly retake photos. This capability 
+would create a more efficient feedback loop: it allows patients to re­
+ceive faster reassurance without guessing, and it enables providers 
+to identify wound deterioration early enough to facilitate timely 
+intervention. This finding extends prior CSCW and HCI work on 
+patient-generated health data by showing that, in post-surgical 
+care, symptom reports and wound images cannot function as inde­
+pendent data streams; GI providers rely on them together to form 
+a clinically actionable assessment. 
+Although a technology-driven image-taking is promising, there 
+remains a friction point. Mobile applications require a level of physi­
+cal capability that post-surgical patients often lack. During the early 
+phases of GI recovery, patients are frequently bedridden, which 
+renders interaction with screens or paper contact lists impracti­
+cal. In response to the accessibility challenge, CAs emerged as a 
+viable solution. PP2 emphasized that voice-based interaction allows 
+patients or those without caregivers to report symptoms and ask 
+for help without physical exertion. Beyond physical accessibility, 
+CAs could also support patients to reach out to their GI providers 
+through a complex organizational structure. As detailed in Section 
+4.2, the hospital’s organizational structure is complex, and patients 
+find it hard to reach out to their GI providers. Therefore, patients 
+wish a CA could intelligently route these requests, directly and 
+automatically connecting patients to the appropriate personnel and 
+abstracting the complex clinical hierarchy into a single voice in­
+terface. Collectively, P1 emphasized that these technologies offer a 
+critical safety net for patients with limited support from caregivers. 
+“If you are in bed, you’re in pain, you don’t have access 
+to a phone, or you don’t want to‚ be typing on a small 
+screen... this would be the way to do it, they’re laying in 
+bed, they’re in pain, they they can reach out [to a CA], 
+you know, verbally.” (PP2) 
+4.3.3 Concerns of Technology in Post-GI Surgical Home Care. De­
+spite the functional promise of CAs and wearables, participants 
+
+
+===== PAGE 12 =====
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+Yao and Zhao et al. 
+raised concerns about the interaction itself. The ephemerality of 
+voice-only interfaces created cognitive anxiety. P4, a visual learner, 
+said “pure voice” felt insecure because he could not verify what he 
+heard; with a speaker, he feared missing critical details while “the 
+words are being processed.” Unlike text, which he could “review. .. 
+a few times mentally,” audio is transient. He directly linked this 
+fear of missing information to “anxiety,” indicating that CAs in 
+high-stakes health contexts need a visual log to complement voice. 
+Participants also rejected CAs that mimic human social norms, di­
+verging from prior work that emphasizes human-like personalities. 
+P4 noted that although AI voices are technically fluent, they lack 
+the therapeutic quality of “being listened to,” and the interaction 
+feels “limited” because the system cannot ask relevant follow-up 
+questions like a human caregiver. P2 expressed frustration with 
+CAs that are “overly polite” or “solicitous,” arguing that pleasantries 
+such as “I hope you’re having a good day” obstruct utility. She pre­
+ferred the system to “cut through all the pretend nice human stuff” 
+and simply provide information, explaining that because the agent 
+“isn’t a nice human, it’s a machine,” adopting a personality creates 
+friction rather than rapport. 
+Beyond interaction style, participants wanted clear control over 
+when care is initiated and how data is shared. P3 drew a sharp 
+line between user-driven and system-driven interactions. She was 
+comfortable issuing voice commands but rejected proactive systems, 
+saying she would not tolerate a device that “suddenly wakes me up 
+one morning” to check on her—contrasting with work on proactive 
+health monitoring [99, 101]. This desire for agency extended to 
+wearables. Although automatic reporting is possible, P3 insisted that 
+data must not be sent automatically. She wanted to review it herself 
+first to decide “whether to contact a nurse or not,” maintaining her 
+role as the primary decision-maker. 
+5 Discussion 
+5.1 Collaboration Breakdowns and Overlooked 
+Technological Support During the 
+Transition from Provider-Led to Patient-Led 
+Post-Surgery Care 
+During the transition from hospital to home after GI surgery, the 
+responsibility for recovery shifts dramatically, from being man­
+aged by the clinical team to being managed almost entirely by 
+patients themselves. However, as our findings show, this shift is not 
+adequately supported. Hospital staff tend to focus on immediate 
+clinical care, while systematic investment in personalized discharge 
+preparation and patient training is lacking. This oversight can leave 
+patients poorly prepared to manage their care at home, resulting in 
+higher risks of complications and unnecessary readmissions. 
+Our analysis shows that although GI surgery recovery is com­
+plex, current discharge preparation rarely addresses the real chal­
+lenges patients face at home. Complex provider structures, time 
+pressure, limited resources, and a narrow focus on acute clinical 
+tasks undermine the delivery of comprehensive, context-sensitive 
+self-management training. As a result, patients are expected to 
+identify complications, use digital portals, and perform technically 
+demanding tasks such as drain care without sufficient skills, confi­
+dence, or support. This creates a dangerous implementation gap: 
+patients may misinterpret symptoms, struggle with digital tools, 
+or rely on generic instructions that fail to address individual vul­
+nerabilities. And even when they seek help, limited resources and 
+organizational barriers frequently delay timely intervention. 
+Another structural barrier is the inaccuracy of handover docu­
+ments, such as discharge summaries. However, we move beyond 
+simply identifying these errors to analyze their specific nature in 
+GI surgery, such as listing a drain as "removed" when it is present 
+or citing incorrect dosages, and their systemic causes, which stem 
+from surgeons dictating dense protocols into rigid EMR templates 
+that are mistranscribed. Crucially, we demonstrate that these errors 
+function as failed boundary objects, forcing outpatient nurses into 
+"articulation work" to reconcile data and creating immediate safety 
+risks when care plans are executed based on flawed information. 
+Making matters worse, our study found that coordination be­
+tween inpatient and outpatient teams is often undermined by in­
+consistent documentation and a lack of shared understanding. Han­
+dover documents such as discharge summaries were frequently 
+incomplete, inaccurate, or ambiguous, forcing outpatient nurses 
+to spend significant invisible work verifying information, track­
+ing down unavailable colleagues, or making decisions based on 
+unreliable data. This fragmentation further undermines a safe care 
+transition and shifts the burden of interpretation onto patients who 
+are already underprepared. 
+Current patient–provider collaboration in HCI largely focuses 
+on interactions during hospitalization or after discharge [63, 73, 
+75], such as patient-generated data as boundary-negotiating arti­
+facts [17], collaborative care-plan creation [109], and shared health 
+tracking in the hospital [60]. However, our findings show that 
+the most critical breakdowns occur earlier, during the preparation 
+phase, when responsibility is being transferred. Inadequate prepa­
+ration shifts the burden into the home, making later breakdowns 
+downstream effects of insufficient discharge readiness. Both pa­
+tients and providers often overlook this phase, missing chances to 
+build practical skills and contextual knowledge. When preparation 
+is rushed or generic, even advanced technologies cannot compen­
+sate for gaps in patients’ basic understanding or self-efficacy. 
+This misalignment suggests that both practice and research 
+should shift some of their focus back to proactive, patient-centered, 
+and context-sensitive preparation at the point of discharge. Only 
+through hands-on training, scenario-based education, and clearly 
+defined support channels before patients go home can we truly 
+empower patients and families to manage independently, reduce 
+complications, and prevent avoidable readmissions. 
+5.2 Infrastructural Torque, Coordination 
+Amplification, and Resource-Coordination 
+Paradox in Post-GI Surgery Care 
+Our findings align with CSCW and HCI traditions that view health-
+care as sustained by sociotechnical infrastructures rather than iso­
+lated tools. Prior research shows how information systems embed 
+themselves in organized work, shaping visibility and redistribut­
+ing responsibility [8, 82]. Infrastructure theory further highlights 
+how technologies and organizations form interdependent arrange­
+ments requiring ongoing maintenance [32, 47]. Moreover, studies 
+reveal how patients perform articulation work to repair fragmented 
+
+
+===== PAGE 13 =====
+Exploring Collaboration Breakdowns Between Provider Teams and Patients in Post-Surgery Care 
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+systems [31, 80]. We situate our study within this lineage but ex­
+tend the lens to the institutional boundaries of post-surgery care. 
+Coordinating GI care is not simply information transfer but an 
+infrastructural problem requiring alignment across disconnected 
+units, artifacts, and clinical routines. One of the important findings 
+is that the discharge instructions often function as brittle boundary 
+objects that fail to bridge inpatient and outpatient settings. We 
+revealed the infrastructural torque that forces GI providers to bend 
+the care trajectories to fit a rigid documentation process rather than 
+having systems that fully support the care itself. 
+Moreover, our analysis extended prior work on organizational de­
+pendencies by modeling how structural complexity creates new bot­
+tlenecks and shapes care delivery. While infrastructure studies em­
+phasized that work relies on layered human arrangements [47, 82], 
+we identified a specific pattern in GI post-surgery care: “coordi­
+nation amplification.” Each additional role or triage layer meant 
+to distribute workload instead creates new handoffs that amplify 
+the delay of care. Specifically, we identified a dependency chain 
+in which inpatient surgeons rely on case managers to translate 
+plans into discharge documents, while outpatient nurses must track 
+down available physicians and rely on their specific expertise to 
+respond to patient portal messages. Consequently, this complexity 
+converts additional personnel and tools into increased articulation 
+work, not increased care capacity. 
+Based on the identified structural complexity, we applied articu­
+lation work [72] (i.e., a term that describes the compensatory efforts 
+required to bridge gaps across roles, systems, and organizational 
+boundaries) to a new and important post-surgery care setting. We 
+identified how GI providers performed articulation work without 
+support. In our study, GI provider participants mentioned that they 
+have to call multiple care providers to reconcile conflicting docu­
+mentation in the EHR. As a result, GI providers fall into recursive 
+verification loops that produce predictable delays. The challenge 
+points to a need for detecting discrepancies and adding rationale 
+annotations. Being able to resolve conflicts during AVS creation and 
+carry that rationale forward would reduce the articulation work, 
+save clinical resources, and facilitate patient care. 
+Finally, these coordination failures require rethinking how tech­
+nological interventions are introduced. Although HCI and health 
+informatics often see automation or remote monitoring as a solu­
+tion to extend clinical reach [52], our analysis reveals a core tension: 
+adding new services or technologies may create additional orga­
+nizational layers and queues. For instance, when patients contact 
+providers through mHealth tools, nurses often consult other special­
+ists before replying, which produces secondary delays. We describe 
+this as a “resource-coordination paradox”: if new tools do not im­
+prove coordination mechanisms, their benefits can be absorbed by 
+the extra coordination they require. Technological interventions 
+must therefore consider the underlying infrastructure and how 
+multiple stakeholders may use the tool, so that the advantages of 
+new resources are not erased by rising coordination costs. 
+5.3 Designing Collaborative Device Ecosystems 
+to Capture Correlated Clinical Signals to 
+Support Clinical Assessment of GI 
+Complications 
+Recent HCI research has introduced a range of tools for captur­
+ing and generating patient-produced health data. Much of this 
+work focuses on using wearables to support self-care manage­
+ment [34, 41, 85, 106] and to enable shared decision-making where 
+patients and providers review these data together [17, 57]. More­
+over, scholars have explored data fusion techniques that combine 
+streams from different sensors (e.g., environmental versus phys­
+iological temperature). Yet wearables cannot capture subjective 
+experiences such as pain intensity—an especially important indica­
+tor of complications in GI post-surgery care. To address this gap, 
+conversational agents have been used to gather narrative symp­
+tom reports through natural language [52, 99, 101], complementing 
+objective wearable data. Recognizing this potential, recent work 
+attempted to integrate these heterogeneous streams into a unified 
+clinician dashboard [96]. 
+However, our findings reveal two critical design gaps in these 
+existing approaches. First, there is a lack of an active "coordination" 
+mechanism between the devices to collect data meaningfully. For 
+example, if a wearable detects a fever, we should consider whether 
+CAs or mHealth tools should be triggered to prompt the patient 
+to photograph their wound. Even when multiple data types are 
+available, they often remain visually siloed rather than integrated 
+into a view that supports clinical synthesis, which undermines 
+real-world usefulness. We revealed that valid judgment in high-risk 
+post-surgical care may depend on detecting synchronous events, 
+such as a temperature spike occurring alongside increased pain. 
+When interfaces fail to make these cross-tool, cross-temporal links 
+explicit, providers must perform “invisible work” [80] by mentally 
+integrating scattered data to form a hypothesis, which raises cogni­
+tive load and risks missing critical intervention windows. 
+Finally, we argue that distinct data-collection devices must op­
+erate as a “collaborative whole.” Tools should be linked through 
+explicit handoff mechanisms, shared data models, and context-
+sensitive triggers. Ideally, an anomaly detected by a wearable would 
+automatically trigger a CA or MyChart inquiry to collect immediate 
+context, such as new symptoms or a wound photo, producing a 
+more complete and temporally aligned picture of the patient’s condi­
+tion. Future work should examine how to design these coordinated 
+workflows so that each component contributes to a unified clinical 
+decision pathway. At the same time, system design must account 
+for the physical and cognitive limitations of post-surgery patients. 
+When technologies are built in silos, the burden of coordination is 
+shifted onto patients, who must navigate inconsistent interfaces, 
+manage multiple accounts, and repeat data entry. Future research, 
+therefore, needs to identify the limits of patient acceptance and 
+determine how to integrate these tools without compounding the 
+physiological and psychological strain of recovery. 
+
+
+===== PAGE 14 =====
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+Yao and Zhao et al. 
+5.4 Designing for Physical Frailty and 
+Continuity of Care in Post-GI Surgery Care 
+Our study shows that continuity of care after GI surgery is a fragile 
+chain spanning pre-surgical preparation, discharge readiness, and 
+home self-care. We extend prior work on home setup during reha­
+bilitation [5] by showing that proactive home preparation (e.g., grab 
+bars) is a critical socio-technical component of discharge for high-
+risk surgeries. Without this preparation, even advanced monitoring 
+cannot compensate for managing recovery in an under-prepared 
+environment. Technologies such as RPM should therefore support 
+anticipatory care work by helping patients understand their home 
+constraints and risks before surgery. Once discharged, patients 
+are expected to self-measure and generate data, yet prior work 
+already shows challenges with PGHD—data overload and articula­
+tion work [95], and uncertainty about what providers want [66]. In 
+our context, the primary barrier is physical: many patients are too 
+frail or in too much pain to reach devices, and some find wearables 
+themselves uncomfortable. Physical comfort must therefore be a 
+core design constraint for post-surgery technologies. 
+Finally, our study shows that a central challenge for patients 
+at home is determining whether symptoms are normal and when 
+signs such as wound redness warrant action. Prior work notes that 
+patients need contextualized feedback to judge health changes [30]. 
+Although participants suggested using wearables to detect abnor­
+malities, raw numerical data rarely helps them decide whether 
+urgent care is needed. Further, self-tracking data only becomes 
+meaningful when transformed into boundary objects that can facili­
+tate meaningful information flow through communication between 
+patients and providers [17]. We argue that technical support must 
+therefore go beyond collecting vital signs and guide patients in 
+generating multimodal, clinically relevant data. For example, when 
+a patient reports wound redness, a CA guides them to take a clin­
+ically useful wound photo. Together, these insights shift health-
+data interpretation from single-modality readings to a multimodal, 
+surgery-specific, and preparation-sensitive way to continuous care. 
+6 Limitations 
+Our study has several limitations. First, while our primary focus 
+was on the under-examined provider-side coordination, and patient 
+interviews served to contextualize those findings, a larger patient 
+sample would offer a more comprehensive view of the patient ex­
+perience. We also relied on semi-structured interviews to surface 
+participants’ challenges, needs, and desires. While interviews pro­
+vided in-depth insights into participants’ values and perceptions, 
+they are limited in capturing participants’ actual behaviors and 
+longitudinal experiences. Alternative methods, such as observa­
+tional fieldwork or diary studies, could complement interviews by 
+revealing how participants’ needs and challenges evolve over time 
+and in real-world contexts. 
+Although the current study focused on GI surgical procedures, 
+there are many distinct types and care pathways within surgery. 
+While the diversity of cases in the current sample allowed us to 
+surface prominent cross-cutting challenges and needs, we did not 
+conduct a granular analysis of differences among different com­
+plex surgical procedures or patient trajectories. This topic remains 
+an important direction for future work. Finally, our study focused 
+on understanding multiple stakeholders’ needs and the opportuni­
+ties for innovative technologies in post-surgical GI care; however, 
+we did not implement and evaluate the system leveraging these 
+innovative technologies to address these needs. Future research 
+can develop and evaluate such systems to assess their usability, 
+additional needs, and potential limitations. 
+7 Conclusion 
+In this study, we conducted a semi-structured interview study with 
+both GI surgery patients and their care provider teams to iden­
+tify collaboration breakdowns in post-surgery patient care. Our 
+findings reveal how fragile coordination within and between clin­
+ical teams leads to extensive articulation work and downstream 
+challenges for patients. We show that flawed boundary objects, 
+such as the discharge summary, and a significant contextual gap 
+between in-hospital training and the realities of at-home care, un­
+dermine patient readiness and safety. This paper investigated the 
+collaborative breakdowns in the transition from hospital to home 
+following GI surgery through semi-structured interviews with var­
+ious roles in the care provider team and patients. The challenges 
+identified are not the result of individual failings but of systemic 
+issues where resource constraints and fragmented organizational 
+structures impede effective care. The work contributes a grounded 
+understanding of the complex transition and points toward specific 
+design opportunities. Future systems can better support the care 
+network by structuring the patient handoff, providing provider 
+teams with contextual, time-aligned data, and tailoring care plans 
+to the constraints of the home setting. 
+Acknowledgments 
+This work was funded in part by the National Institutes of Health 
+under award numbers R01AI188576 and R01CA301579, and by the 
+Northeastern University Tier-1 Research Grant. The content is 
+solely the responsibility of the authors and does not necessarily 
+represent the official views of the National Institutes of Health. 
+References 
+[1] Alexandra W Acher, Tamara J LeCaire, Ann Schoofs Hundt, Caprice C Green­
+berg, Pascale Carayon, Amy J Kind, and Sharon M Weber. 2015. Using hu­
+man factors and systems engineering to evaluate readmission after complex 
+surgery. Journal of the American College of Surgeons 221, 4 (2015), 810–820. 
+doi:10.1016/j.jamcollsurg.2015.06.014 
+[2] Annette Erichsen Andersson, Ingrid Bergh, Jon Karlsson, and Kerstin Nils­
+son. 2010. Patients’ experiences of acquiring a deep surgical site infection: an 
+interview study. American journal of infection control 38, 9 (2010), 711–717. 
+doi:10.1016/j.ajic.2010.03.017 
+[3] Miranda R Andrus and Mary T Roth. 2002. Health literacy: a review. Pharma-
+cotherapy: The Journal of Human Pharmacology and Drug Therapy 22, 3 (2002), 
+282–302. doi:10.1592/phco.22.5.282.33191 
+[4] DM Anisuzzaman, Chuanbo Wang, Behrouz Rostami, Sandeep Gopalakrishnan, 
+Jeffrey Niezgoda, and Zeyun Yu. 2022. Image-based artificial intelligence in 
+wound assessment: a systematic review. Advances in wound care 11, 12 (2022), 
+687–709. doi:10.1089/wound.2021.0091 
+[5] Lesley Axelrod, Geraldine Fitzpatrick, Jane Burridge, Sue Mawson, Penny Smith, 
+Tom Rodden, and Ian Ricketts. 2009. The reality of homes fit for heroes: de­
+sign challenges for rehabilitation technology at home. Journal of Assistive 
+Technologies 3, 2 (2009), 35–43. doi:10.1108/17549450200900014 
+[6] Jakob E Bardram. 2000. Temporal coordination–on time and coordination of 
+collaborativeactivities at a surgical department. Computer Supported Cooperative 
+Work (CSCW) 9, 2 (2000), 157–187. doi:10.1023/A:1008748724225 
+[7] EG Bignami, M Panizzi, F Bezzi, M Mion, M Bagnoli, and V Bellini. 2025. Wear­
+able devices as part of postoperative early warning score systems: a scoping 
+
+
+===== PAGE 15 =====
+Exploring Collaboration Breakdowns Between Provider Teams and Patients in Post-Surgery Care 
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+review. Journal of Clinical Monitoring and Computing 39, 1 (2025), 233–244. 
+doi:10.1007/s10877-024-01224-4 
+[8] Geoffrey C Bowker and Susan Leigh Star. 2000. Sorting things out: Classification 
+and its consequences. MIT press. 
+[9] Brian C Brajcich, Meagan L Shallcross, Julie K Johnson, Rachel Hae-Soo Joung, 
+Cassandra B Iroz, Jane L Holl, Karl Y Bilimoria, and Ryan P Merkow. 2021. 
+Barriers to post-discharge monitoring and patient-clinician communication: a 
+qualitative study. Journal of Surgical Research 268 (2021), 1–8. doi:10.1016/j.jss. 
+2021.06.032 
+[10] Virginia Braun and Victoria Clarke. 2021. Thematic analysis: A practical guide. 
+(2021). 
+[11] Julie Bruce, Elizabeth M Russell, J Mollison, Zygmunt H Krukowski, et al. 2001. 
+The measurement and monitoring of surgical adverse events. (2001). doi:10. 
+3310/hta5220 
+[12] Eleanor R Burgess, Ivana Jankovic, Melissa Austin, Nancy Cai, Adela Kapuś-
+cińska, Suzanne Currie, J Marc Overhage, Erika S Poole, and Jofish Kaye. 2023. 
+Healthcare AI treatment decision support: Design principles to enhance clini­
+cian adoption and trust. In Proceedings of the 2023 CHI Conference on Human 
+Factors in Computing Systems. 1–19. doi:10.1145/3544548.3581251 
+[13] Eleanor R Burgess, Elizabeth Kaziunas, and Maia Jacobs. 2022. Care frictions: 
+A critical reframing of patient noncompliance in health technology design. 
+Proceedings of the ACM on Human-Computer Interaction 6, CSCW2 (2022), 1–31. 
+doi:10.1145/3555172 
+[14] Federico Cabitza, Chiara Natali, Lorenzo Famiglini, Andrea Campagner, Valerio 
+Caccavella, and Enrico Gallazzi. 2024. Never tell me the odds: Investigating pro-
+hoc explanations in medical decision making. Artificial intelligence in medicine 
+150 (2024), 102819. doi:10.1016/j.artmed.2024.102819 
+[15] Carrie J Cai, Samantha Winter, David Steiner, Lauren Wilcox, and Michael Terry. 
+2019. " Hello AI": uncovering the onboarding needs of medical practitioners for 
+human-AI collaborative decision-making. Proceedings of the ACM on Human-
+computer Interaction 3, CSCW (2019), 1–24. doi:10.1145/3359206 
+[16] Amita Chugh, Mark V Williams, James Grigsby, and Eric A Coleman. 2009. Better 
+transitions: improving comprehension of discharge instructions. Frontiers of 
+health services management 25, 3 (2009), 11–32. 
+[17] Chia-Fang Chung, Kristin Dew, Allison Cole, Jasmine Zia, James Fogarty, Julie A 
+Kientz, and Sean A Munson. 2016. Boundary negotiating artifacts in personal 
+informatics: patient-provider collaboration with patient-generated data. In Pro­
+ceedings of the 19th ACM conference on computer-supported cooperative work & 
+social computing. 770–786. doi:10.1145/2818048.2819926 
+[18] AJ Dawes, AY Lin, C Varghese, MM Russell, and AY Lin. 2021. Mobile health 
+technology for remote home monitoring after surgery: a meta-analysis. British 
+Journal of Surgery 108, 11 (2021), 1304–1314. doi:10.1093/bjs/znab323 
+[19] M De Kok, T van der Weijden, AGH Kessels, CD Dirksen, HJM Sixma, CJH van de 
+Velde, JA Roukema, C Finaly-Marais, FWC van der Ent, and MF von Meyenfeldt. 
+2010. Patients’ opinions on quality of care before and after implementation of a 
+short stay programme following breast cancer surgery. The Breast 19, 5 (2010), 
+404–409. doi:10.1016/j.breast.2010.04.002 
+[20] Rajaraman Durai, Abdoolla Mownah, and CH Ng Philip. 2009. Use of drains 
+in surgery: a review. Journal of perioperative practice 19, 6 (2009), 180–186. 
+doi:10.1177/175045890901900 
+[21] Tim Dwyer, Graeme Hoit, David Burns, James Higgins, Justin Chang, Daniel 
+Whelan, Irene Kiroplis, and Jaskarndip Chahal. 2023. Use of an artificial intel­
+ligence conversational agent (chatbot) for hip arthroscopy patients following 
+surgery. Arthroscopy, sports medicine, and rehabilitation 5, 2 (2023), e495–e505. 
+doi:10.1016/j.asmr.2023.01.020 
+[22] Clayton Tyler Ellis and Justin A Maykel. 2021. Defining anastomotic leak and 
+the clinical relevance of leaks. Clinics in Colon and Rectal Surgery 34, 06 (2021), 
+359–365. doi:10.1055/s-0041-1735265 
+[23] Epic Systems Corporation. 2025. MyChart. https://www.mychart.org/ Accessed: 
+2025-07-02. 
+[24] Frederico Arriaga Criscuoli de Farias, Carolina Matté Dagostini, Yan de Assunção 
+Bicca, Vincenzo Fin Falavigna, and Asdrubal Falavigna. 2020. Remote patient 
+monitoring: a systematic review. Telemedicine and e-Health 26, 5 (2020), 576–583. 
+doi:10.1089/tmj.2019.0066 
+[25] Martha S Feldman. 2000. Organizational routines as a source of continuous 
+change. Organization science 11, 6 (2000), 611–629. doi:10.1287/orsc.11.6.611. 
+12529 
+[26] Emilio Ferrara. 2024. Large language models for wearable sensor-based human 
+activity recognition, health monitoring, and behavioral modeling: A survey of 
+early trends, datasets, and challenges. Sensors 24, 15 (2024), 5045. doi:10.3390/ 
+s24155045 
+[27] Geraldine Fitzpatrick and Gunnar Ellingsen. 2013. A review of 25 years of CSCW 
+research in healthcare: contributions, challenges and future agendas. Computer 
+Supported Cooperative Work (CSCW) 22, 4 (2013), 609–665. doi:10.1007/s10606-
+012-9168-0 
+[28] Pin Sym Foong, Charis Anne Lim, Joshua Wong, Chang Siang Lim, Simon Tangi 
+Perrault, and Gerald CH Koh. 2020. " You Cannot Offer Such a Suggestion" 
+Designing for Family Caregiver Input in Home Care Systems. In Proceedings of 
+the 2020 CHI Conference on Human Factors in Computing Systems. 1–13. doi:10. 
+1145/3313831.3376607 
+[29] Andrea L Gilmore-Bykovskyi, Tonya J Roberts, Barbara J King, Korey A Kennelty, 
+and Amy J H Kind. 2017. Transitions from hospitals to skilled nursing facilities 
+for persons with dementia: a challenging convergence of patient and system-
+level needs. The Gerontologist 57, 5 (2017), 867–879. doi:10.1093/geront/gnw085 
+[30] Sophie Grimme, Susanna Marie Spoerl, Susanne Boll, and Marion Koelle. 
+2024. My data, my choice, my insights: women’s requirements when col­
+lecting, interpreting and sharing their personal health data. In Proceedings 
+of the 2024 CHI Conference on Human Factors in Computing Systems. 1–18. 
+doi:10.1145/3613904.3642851 
+[31] Xinning Gui and Yunan Chen. 2019. Making Healthcare Infrastructure Work: 
+Unpacking the Infrastructuring Work of Individuals. In Proceedings of the 2019 
+CHI Conference on Human Factors in Computing Systems (Glasgow, Scotland 
+Uk) (CHI ’19). Association for Computing Machinery, New York, NY, USA, 1–14. 
+doi:10.1145/3290605.3300688 
+[32] Ole Hanseth and Kalle Lyytinen. 2008. Theorizing about the design of Informa­
+tion Infrastructures: design kernel theories and principles. (2008). 
+[33] Yuexing Hao, Zeyu Liu, Robert N Riter, and Saleh Kalantari. 2024. Advanc­
+ing patient-centered shared decision-making with AI systems for older adult 
+cancer patients. In Proceedings of the 2024 CHI Conference on Human Factors in 
+Computing Systems. 1–20. doi:10.1145/3613904.3642353 
+[34] Sarah J Hardcastle, Ruth Jiménez-Castuera, Chloe Maxwell-Smith, Max K Bul-
+sara, and Dana Hince. 2020. Fitbit wear-time and patterns of activity in cancer 
+survivors throughout a physical activity intervention and follow-up: Exploratory 
+analysis from a randomised controlled trial. PloS one 15, 10 (2020), e0240967. 
+doi:10.1371/journal.pone.0240967 
+[35] Gijs Hesselink, Lisette Schoonhoven, Paul Barach, Anouk Spijker, Petra Gade-
+man, Cor Kalkman, Janine Liefers, Myrra Vernooij-Dassen, and Hub Woller-
+sheim. 2012. Improving patient handovers from hospital to primary care: 
+a systematic review. 
+Annals of internal medicine 157, 6 (2012), 417–428. 
+doi:10.7326/0003-4819-157-6-201209180-00006 
+[36] Jenny Jakobsson and Christine Kumlien. 2023. Everyday challenges following 
+hospital discharge. A multi-method study identifying and describing areas of 
+concern for patients during the first month after colorectal cancer surgery. 
+Nursing Open 10, 4 (2023), 2172–2181. doi:10.1002/nop2.1465 
+[37] Sam Gordon James, Miranda EG Armstrong, Zahraa S Abdallah, Harry Emerson, 
+and Aisling Ann O’Kane. 2025. Integrating Technology into Self-Management 
+Ecosystems: Young Adults with Type 1 Diabetes in the UK using Smartwatches. 
+(2025). doi:10.1145/3706598.3713247 
+[38] Shreya Kangovi, Frances K Barg, Tamala Carter, Kathryn Levy, Jeffrey Sellman, 
+Judith A Long, and David Grande. 2014. Challenges faced by patients with low 
+socioeconomic status during the post-hospital transition. Journal of general 
+internal medicine 29, 2 (2014), 283–289. doi:10.1007/s11606-013-2571-5 
+[39] Sharma Kattel, Dennis M Manning, Patricia J Erwin, Harrison Wood, Deanne T 
+Kashiwagi, and Mohammad Hassan Murad. 2020. Information transfer at hospi­
+tal discharge: a systematic review. Journal of patient safety 16, 1 (2020), e25–e33. 
+doi:10.1097/PTS.0000000000000248 
+[40] Alana C Keegan, Sanuja Bose, Katherine M McDermott, Midori P Starks White, 
+David P Stonko, Danielle Jeddah, Eilat Lev-Ari, Joanna Rutkowski, Ronald 
+Sherman, Christopher J Abularrage, et al. 2023. Implementation of a patient-
+centered remote wound monitoring system for management of diabetic foot 
+ulcers. Frontiers in endocrinology 14 (2023), 1157518. doi:10.3389/fendo.2023. 
+1157518 
+[41] Rachel Keys, Paul Marshall, Graham Stuart, and Aisling Ann O’Kane. 2024. 
+“I think it saved me. I think it saved my heart”: The Complex Journey From 
+Self-Tracking With Wearables To Diagnosis. In Proceedings of the 2024 CHI 
+Conference on Human Factors in Computing Systems (Honolulu, HI, USA) (CHI 
+’24). Association for Computing Machinery, New York, NY, USA, Article 138, 
+15 pages. doi:10.1145/3613904.3642701 
+[42] Bo Kim, Michelle A Lucatorto, Kara Hawthorne, Janis Hersh, Raquel Myers, 
+A Rani Elwy, and Glenn D Graham. 2015. Care coordination between spe­
+cialty care and primary care: a focus group study of provider perspectives on 
+strong practices and improvement opportunities. Journal of Multidisciplinary 
+Healthcare (2015), 47–58. doi:10.2147/JMDH.S73469 
+[43] Yeonsu Kim, Mary Crandall, and Ha Do Byon. 2022. Discharge communications 
+for older patients between hospital healthcare providers and home healthcare 
+providers: an integrative review. Home Health Care Management & Practice 34, 
+2 (2022), 125–132. doi:10.1177/10848223211052031 
+[44] Predrag Klasnja, Andrea Civan Hartzler, Kent T. Unruh, and Wanda Pratt. 2010. 
+Blowing in the wind: unanchored patient information work during cancer care. 
+In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems 
+(Atlanta, Georgia, USA) (CHI ’10). Association for Computing Machinery, New 
+York, NY, USA, 193–202. doi:10.1145/1753326.1753355 
+[45] Sunil Kripalani, Amy T. Jackson, Jeffrey L. Schnipper, and Eric A. Coleman. 
+2007. Promoting effective transitions of care at hospital discharge: a review of 
+key issues for hospitalists. Journal of Hospital Medicine 2, 5 (2007), 314–323. 
+doi:10.1002/jhm.228 
+
+
+===== PAGE 16 =====
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+Yao and Zhao et al. 
+[46] Maya Kruse, Shiyue Hu, Nicholas Derby, Yifu Wu, Samantha Stonbraker, 
+Bingsheng Yao, Dakuo Wang, Elizabeth Goldberg, and Yanjun Gao. 2025. 
+Large Language Models with Temporal Reasoning for Longitudinal Clinical 
+Summarization and Prediction. In Findings of ACL. EMNLP. Conference on 
+Empirical Methods in Natural Language Processing, Vol. 2025. 20715–20735. 
+doi:10.48550/arXiv.2501.18724 
+[47] Charlotte P. Lee, Paul Dourish, and Gloria Mark. 2006. The human infrastructure 
+of cyberinfrastructure. In Proceedings of the 2006 20th Anniversary Conference 
+on Computer Supported Cooperative Work (Banff, Alberta, Canada) (CSCW ’06). 
+Association for Computing Machinery, New York, NY, USA, 483–492. doi:10. 
+1145/1180875.1180950 
+[48] Min Hun Lee and Chong Jun Chew. 2023. Understanding the effect of coun-
+terfactual explanations on trust and reliance on ai for human-ai collaborative 
+clinical decision making. Proceedings of the ACM on human-computer interaction 
+7, CSCW2 (2023), 1–22. doi:10.1145/3610218 
+[49] Min Hun Lee, Daniel P Siewiorek, Asim Smailagic, Alexandre Bernardino, and 
+Sergi Bermúdez Bermúdez i Badia. 2021. A human-ai collaborative approach 
+for clinical decision making on rehabilitation assessment. In Proceedings of the 
+2021 CHI conference on human factors in computing systems. 1–14. doi:10.1145/ 
+3411764.3445472 
+[50] Merel Leithaus, Johan Flamaing, Geert Goderis, Hilde Verbeek, and Mieke 
+Deschodt. 2025. Health-related quality of life and patient experiences regarding 
+care transitions in hospitalized older patients with chronic diseases. Scientific 
+Reports 15, 1 (2025), 31449. doi:10.1038/s41598-025-17167-y 
+[51] Brenna Li, Ofek Gross, Noah Crampton, Mamta Kapoor, Saba Tauseef, Mohit Jain, 
+Khai N Truong, and Alex Mariakakis. 2024. Beyond the Waiting Room: Patient’s 
+Perspectives on the Conversational Nuances of Pre-Consultation Chatbots. In 
+Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems. 
+1–24. doi:10.1145/3613904.3641913 
+[52] Dingdong Liu, Yujing Zhang, Bolin Zhao, Shuai Ma, Chuhan Shi, and Xiaojuan 
+Ma. 2025. Scaffolded Turns and Logical Conversations: Designing Humanized 
+LLM-Powered Conversational Agents for Hospital Admission Interviews. In 
+Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems 
+(CHI ’25). Association for Computing Machinery, New York, NY, USA, Article 
+643, 23 pages. doi:10.1145/3706598.3714196 
+[53] Elvio Mazzotta, Egina Criseida Villalobos-Hernandez, Juan Fiorda-Diaz, Alan 
+Harzman, and Fievos L Christofi. 2020. Postoperative ileus and postoperative 
+gastrointestinal tract dysfunction: pathogenic mechanisms and novel treatment 
+strategies beyond colorectal enhanced recovery after surgery protocols. Frontiers 
+in pharmacology 11 (2020), 583422. doi:10.3389/fphar.2020.583422 
+[54] Dorothy McCaughan, Laura Sheard, Nicky Cullum, Jo Dumville, and Ian Chetter. 
+2018. Patients’ perceptions and experiences of living with a surgical wound 
+healing by secondary intention: a qualitative study. International journal of 
+nursing studies 77 (2018), 29–38. doi:10.1016/j.ijnurstu.2017.09.015 
+[55] Rose M McCloskey. 2011. A qualitative study on the transfer of residents 
+between a nursing home and an emergency department. Journal of the American 
+Geriatrics Society 59, 4 (2011), 717–724. doi:10.1111/j.1532-5415.2011.03337.x 
+[56] Kenneth A McLean, Alessandro Sgrò, Leo R Brown, Louis F Buijs, Kirsty Mo-
+zolowski, Luke Daines, Kathrin Cresswell, Mark A Potter, Matt-Mouley Bouam-
+rane, and Ewen M Harrison. 2024. Implementation of digital remote post­
+operative monitoring in routine practice: a qualitative study of barriers and 
+facilitators. BMC medical informatics and decision making 24, 1 (2024), 307. 
+doi:10.1186/s12911-024-02670-5 
+[57] Helena M Mentis, Anita Komlodi, Katrina Schrader, Michael Phipps, Ann Gruber-
+Baldini, Karen Yarbrough, and Lisa Shulman. 2017. Crafting a view of self-
+tracking data in the clinical visit. In Proceedings of the 2017 CHI conference on 
+human factors in computing systems. 5800–5812. doi:10.1145/3025453.3025589 
+[58] Gabor Mezei and Frances Chung. 1999. Return hospital visits and hospital 
+readmissions after ambulatory surgery. Annals of surgery 230, 5 (1999), 721. 
+doi:10.1097/00000658-199911000-00016 
+[59] Sonali R Mishra, Shefali Haldar, Ari H Pollack, Logan Kendall, Andrew D Miller, 
+Maher Khelifi, and Wanda Pratt. 2016. " Not Just a Receiver" Understanding 
+Patient Behavior in the Hospital Environment. In Proceedings of the 2016 CHI 
+conference on human factors in computing systems. 3103–3114. doi:10.1145/ 
+2858036.2858167 
+[60] Sonali R. Mishra, Andrew D. Miller, Shefali Haldar, Maher Khelifi, Jordan Eschler, 
+Rashmi G. Elera, Ari H. Pollack, and Wanda Pratt. 2018. Supporting Collaborative 
+Health Tracking in the Hospital: Patients’ Perspectives. In Proceedings of the 
+2018 CHI Conference on Human Factors in Computing Systems (Montreal QC, 
+Canada) (CHI ’18). Association for Computing Machinery, New York, NY, USA, 
+1–14. doi:10.1145/3173574.3174224 
+[61] Sara Montagna, Stefano Ferretti, Lorenz Cuno Klopfenstein, Antonio Florio, and 
+Martino Francesco Pengo. 2023. Data decentralisation of LLM-based chatbot 
+systems in chronic disease self-management. In Proceedings of the 2023 ACM 
+Conference on Information Technology for Social Good. 205–212. doi:10.1145/ 
+3582515.3609536 
+[62] Soror Mona Motamedi, Juan Posadas-Calleja, Sharon Straus, David W Bates, Di­
+ane L Lorenzetti, Barry Baylis, Janet Gilmour, Shandra Kimpton, and William A 
+Ghali. 2011. The efficacy of computer-enabled discharge communication in­
+terventions: a systematic review. BMJ quality & safety 20, 5 (2011), 403–415. 
+doi:10.1136/bmjqs.2009.034587 
+[63] Alison R. Murphy and Madhu C. Reddy. 2017. Ambiguous Accountability: The 
+Challenges of Identifying and Managing Patient-Related Information Problems 
+in Collaborative Patient-Care Teams. In Proceedings of the 2017 ACM Conference 
+on Computer Supported Cooperative Work and Social Computing (Portland, Ore­
+gon, USA) (CSCW ’17). Association for Computing Machinery, New York, NY, 
+USA, 1646–1660. doi:10.1145/2998181.2998315 
+[64] Elizabeth D Mynatt, Jim Rowan, Sarah Craighill, and Annie Jacobs. 2001. Digital 
+family portraits: supporting peace of mind for extended family members. In 
+Proceedings of the SIGCHI conference on Human factors in computing systems. 
+333–340. doi:10.1145/365024.365126 
+[65] Lin Ni, Chenhao Lu, Niu Liu, and Jiamou Liu. 2017. Mandy: Towards a smart 
+primary care chatbot application. In International symposium on knowledge and 
+systems sciences. 38–52. doi:10.1007/978-981-10-6989-5_4 
+[66] Chi Young Oh, Yuhan Luo, Beth St. Jean, and Eun Kyoung Choe. 2022. Patients 
+waiting for cues: information asymmetries and challenges in sharing patient-
+generated data in the clinic. Proceedings of the ACM on Human-Computer 
+Interaction 6, CSCW1 (2022), 1–23. doi:10.1145/3512954 
+[67] Ari H Pollack, Uba Backonja, Andrew D Miller, Sonali R Mishra, Maher Khelifi, 
+Logan Kendall, and Wanda Pratt. 2016. Closing the gap: supporting patients’ 
+transition to self-management after hospitalization. In Proceedings of the 2016 
+CHI Conference on Human Factors in Computing Systems. 5324–5336. doi:10. 
+1145/2858036.2858240 
+[68] Shriti Raj, Mark W. Newman, Joyce M. Lee, and Mark S. Ackerman. 2017. Under­
+standing Individual and Collaborative Problem-Solving with Patient-Generated 
+Data: Challenges and Opportunities. Proc. ACM Hum.-Comput. Interact. 1, CSCW, 
+Article 88 (Dec. 2017), 18 pages. doi:10.1145/3134723 
+[69] Niroop Channa Rajashekar, Yeo Eun Shin, Yuan Pu, Sunny Chung, Kisung You, 
+Mauro Giuffre, Colleen E Chan, Theo Saarinen, Allen Hsiao, Jasjeet Sekhon, et al. 
+2024. Human-algorithmic interaction using a large language model-augmented 
+artificial intelligence clinical decision support system. In Proceedings of the 2024 
+CHI Conference on Human Factors in Computing Systems. 1–20. doi:10.1145/ 
+3613904.3642024 
+[70] Madhu Reddy and Paul Dourish. 2002. A finger on the pulse: temporal rhythms 
+and information seeking in medical work. In Proceedings of the 2002 ACM 
+conference on Computer supported cooperative work. 344–353. doi:10.1145/587078. 
+587126 
+[71] Madhu C Reddy, Paul Dourish, and Wanda Pratt. 2001. Coordinating heteroge­
+neous work: Information and representation in medical care. In ECSCW 2001: 
+Proceedings of the Seventh European Conference on Computer Supported Coopera-
+tive Work 16–20 September 2001, Bonn, Germany. 239–258. doi:10.1007/0-306-
+48019-0_13 
+[72] Kjeld Schmidt and Liam Bannon. 1992. Taking CSCW seriously: Supporting 
+articulation work. Computer supported cooperative work (CSCW) 1, 1 (1992), 
+7–40. doi:10.1007/BF00752449 
+[73] Jessica Schroeder, Jane Hoffswell, Chia-Fang Chung, James Fogarty, Sean Mun­
+son, and Jasmine Zia. 2017. Supporting patient-provider collaboration to identify 
+individual triggers using food and symptom journals. In Proceedings of the 2017 
+ACM conference on computer supported cooperative work and social computing. 
+1726–1739. doi:10.1145/2998181.2998276 
+[74] John L Semple, Sarah Sharpe, M Lucas Murnaghan, John Theodoropoulos, and 
+Kelly A Metcalfe. 2015. Using a mobile app for monitoring post-operative quality 
+of recovery of patients at home: a feasibility study. JMIR mHealth and uHealth 
+3, 1 (2015), e3929. doi:10.2196/mhealth.3929 
+[75] Woosuk Seo, Ayse G. Buyuktur, Sanya Verma, Hyeryoung Kim, Sung Won Choi, 
+Laura Sedig, and Sun Young Park. 2021. Learning from Healthcare Providers’ 
+Strategies: Designing Technology to Support Effective Child Patient-Provider 
+Communication. In Proceedings of the 2021 CHI Conference on Human Factors in 
+Computing Systems (Yokohama, Japan) (CHI ’21). Association for Computing 
+Machinery, New York, NY, USA, Article 660, 15 pages. doi:10.1145/3411764. 
+3445120 
+[76] SA Sethuraman, VK Dhar, DA Habib, JE Sussman, SA Ahmad, SA Shah, BJ 
+Tsuei, JJ Sussman, and Daniel E Abbott. 2017. Tube feed necrosis after major 
+gastrointestinal oncologic surgery: institutional lessons and a review of the 
+literature. Journal of Gastrointestinal Surgery 21, 12 (2017), 2075–2082. doi:10. 
+1007/s11605-017-3593-9 
+[77] Shailesh V Shrikhande, Savio G Barreto, Guruprasad Shetty, Kunal Suradkar, 
+Yashodhan D Bodhankar, Sumeet B Shah, and Mahesh Goel. 2013. Post-operative 
+abdominal drainage following major upper gastrointestinal surgery: single drain 
+versus two drains. Journal of Cancer Research and Therapeutics 9, 2 (2013), 267– 
+271. doi:10.4103/0973-1482.113380 
+[78] Lars Tue Sørensen, Ulla Hemmingsen, Finn Kallehave, Peer Wille-Jørgensen, 
+Johan Kjærgaard, Lisbeth Nørgaard Møller, and Torben Jørgensen. 2005. Risk 
+factors for tissue and wound complications in gastrointestinal surgery. Annals 
+of surgery 241, 4 (2005), 654–658. doi:10.1097/01.sla.0000157131.84130.12 
+
+
+===== PAGE 17 =====
+Exploring Collaboration Breakdowns Between Provider Teams and Patients in Post-Surgery Care 
+CHI ’26, April 13–17, 2026, Barcelona, Spain 
+[79] Dario Staehelin, Mateusz Dolata, Livia Stöckli, and Gerhard Schwabe. 2024. How 
+patient-generated data enhance patient-provider communication in chronic 
+care: field study in design science research. JMIR Medical Informatics 12, 1 
+(2024), e57406. doi:10.2196/57406 
+[80] Susan Leigh Star. 1999. The ethnography of infrastructure. American behavioral 
+scientist 43, 3 (1999), 377–391. doi:10.1177/00027649921955326 
+[81] Susan Leigh Star and James R Griesemer. 1989. Institutional ecology,translations’ 
+and boundary objects: Amateurs and professionals in Berkeley’s Museum of 
+Vertebrate Zoology, 1907-39. Social studies of science 19, 3 (1989), 387–420. 
+doi:10.1177/030631289019003001 
+[82] Susan Leigh Star and Karen Ruhleder. 1996. Steps Toward an Ecology of Infras­
+tructure: Design and Access for Large Information Spaces. Information Systems 
+Research 7, 1 (1996), 111–134. doi:10.1287/isre.7.1.111 
+[83] R Scott Stephens and Glenn JR Whitman. 2015. Postoperative critical care of 
+the adult cardiac surgical patient. Part I: routine postoperative care. Critical 
+care medicine 43, 7 (2015), 1477–1497. doi:10.1097/CCM.0000000000001059 
+[84] Laura Tabacof, Christopher Kellner, Erica Breyman, Sophie Dewil, Stephen 
+Braren, Leila Nasr, Jenna Tosto, Mar Cortes, and David Putrino. 2021. Remote 
+patient monitoring for home management of coronavirus disease 2019 in New 
+York: a cross-sectional observational study. Telemedicine and e-Health 27, 6 
+(2021), 641–648. doi:10.1089/tmj.2020.0339 
+[85] Shreya Tadas, Jane Dickson, and David Coyle. 2023. Using patient-generated data 
+to support cardiac rehabilitation and the transition to self-care. In Proceedings of 
+the 2023 CHI Conference on Human Factors in Computing Systems. 1–16. doi:10. 
+1145/3544548.3580822 
+[86] Martin Thomas, Riddhi Joshi, Manish Bhandare, and Vandana Agarwal. 2020. 
+Complications after supramajor gastrointestinal surgery: role of enhanced re­
+covery after surgery. Indian Journal of Critical Care Medicine: Peer-reviewed, 
+Official Publication of Indian Society of Critical Care Medicine 24, Suppl 4 (2020), 
+S205. doi:10.5005/jp-journals-10071-23615 
+[87] Rachel E Thompson, Kurt Pfeifer, Paul J Grant, Cornelia Taylor, Barbara Slawski, 
+Christopher Whinney, Laurence Wellikson, and Amir K Jaffer. 2017. Hospital 
+medicine and perioperative care: a framework for high-quality, high-value 
+collaborative care. Journal of hospital medicine 12, 4 (2017), 277–282. doi:10. 
+12788/jhm.2717 
+[88] Constantinos Timinis, Jeremy Opie, Simon Watt, Yvonne Rogers, and Ivana 
+Drobnjak. 2025. Co-Creating Reassurance Journey Maps to Foster Engagement 
+in Remote Patient Monitoring for Post-Operative Cancer Care. In Proceedings of 
+the 2025 CHI Conference on Human Factors in Computing Systems. Association 
+for Computing Machinery, New York, NY, USA, Article 513, 21 pages. https: 
+//doi.org/10.1145/3706598.3714134 
+[89] Georgia Tobiano, Rachel M Walker, Wendy Chaboyer, Joan Carlini, Louise 
+Webber, Sharon Latimer, Evelyn Kang, Anne M Eskes, Tom O’Connor, Debra 
+Perger, et al. 2023. Patient experiences of, and preferences for, surgical wound 
+care education. International wound journal 20, 5 (2023), 1687–1699. doi:10.1111/ 
+iwj.14030 
+[90] Mathilde C van Rossum, Robin EM Bekhuis, Ying Wang, Johannes H Hegeman, 
+Ellis C Folbert, Miriam MR Vollenbroek-Hutten, Cornelis J Kalkman, Ewout A 
+Kouwenhoven, and Hermie J Hermens. 2023. Early warning scores to support 
+continuous wireless vital sign monitoring for complication prediction in patients 
+on surgical wards: retrospective observational study. JMIR perioperative medicine 
+6 (2023), e44483. doi:10.2196/44483 
+[91] Shelley Vanderhout, Shipra Taneja, Kamini Kalia, Walter P Wodchis, and Terence 
+Tang. 2025. Patient experiences and perspectives when MyChart is introduced 
+in a large community hospital: mixed methods study. Journal of Medical Internet 
+Research 27 (2025), e66353. doi:10.2196/66353 
+[92] Holly Walton, Cecilia Vindrola-Padros, Nadia E Crellin, Manbinder S Sidhu, 
+Lauren Herlitz, Ian Litchfield, Jo Ellins, Pei Li Ng, Efthalia Massou, Sonila M 
+Tomini, et al. 2022. Patients’ experiences of, and engagement with, remote 
+home monitoring services for COVID-19 patients: A rapid mixed-methods 
+study. Health Expectations 25, 5 (2022), 2386–2404. doi:10.1111/hex.13548 
+[93] Yu Wang, Yao Shi, Li Wang, Wenli Rong, Yunhong Du, Yuliang Duan, and Lili 
+Peng. 2025. Risk prediction model for surgical site infection in patients with 
+gastrointestinal cancer: a systematic review and meta-analysis. World Journal 
+of Surgical Oncology 23, 1 (2025), 72. doi:10.1186/s12957-025-03726-0 
+[94] Jing Wei, Sungdong Kim, Hyunhoon Jung, and Young-Ho Kim. 2024. Leveraging 
+large language models to power chatbots for collecting user self-reported data. 
+Proceedings of the ACM on Human-Computer Interaction 8, CSCW1 (2024), 1–35. 
+doi:10.1145/3637364 
+[95] Peter West, Max Van Kleek, Richard Giordano, Mark J Weal, and Nigel Shadbolt. 
+2018. Common barriers to the use of patient-generated data across clinical set­
+tings. In proceedings of the 2018 CHI Conference on Human Factors in Computing 
+Systems. 1–13. doi:10.1145/3173574.3174058 
+[96] Siyi Wu, Weidan Cao, Shihan Fu, Bingsheng Yao, Ziqi Yang, Changchang Yin, 
+Varun Mishra, Daniel Addison, Ping Zhang, and Dakuo Wang. 2025. CardioAI: 
+A Multimodal AI-based System to Support Symptom Monitoring and Risk 
+Prediction of Cancer Treatment-Induced Cardiotoxicity. In Proceedings of the 
+2025 CHI Conference on Human Factors in Computing Systems. 1–22. doi:10.1145/ 
+3706598.3714272 
+[97] Xuhai Xu, Bingsheng Yao, Yuanzhe Dong, Saadia Gabriel, Hong Yu, James 
+Hendler, Marzyeh Ghassemi, Anind K Dey, and Dakuo Wang. 2024. Mental-llm: 
+Leveraging large language models for mental health prediction via online text 
+data. Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous 
+Technologies 8, 1 (2024), 1–32. doi:10.1145/3643540 
+[98] Qian Yang, Aaron Steinfeld, and John Zimmerman. 2019. Unremarkable AI: Fit­
+ting intelligent decision support into critical, clinical decision-making processes. 
+In Proceedings of the 2019 CHI conference on human factors in computing systems. 
+1–11. doi:10.1145/3290605.3300468 
+[99] Ziqi Yang, Yuxuan Lu, Jennifer Bagdasarian, Vedant Das Swain, Ritu Agarwal, 
+Collin Campbell, Waddah Al-Refaire, Jehan El-Bayoumi, Guodong Gao, Dakuo 
+Wang, et al. 2025. RECOVER: Designing a Large Language Model-based Remote 
+Patient Monitoring System for Postoperative Gastrointestinal Cancer Care. 
+arXiv preprint arXiv:2502.05740 (2025). 
+[100] Ziqi Yang, Xuhai Xu, Bingsheng Yao, Jiachen Li, Jennifer Bagdasarian, Guodong 
+Gao, and Dakuo Wang. 2024. 
+" I Wish There Were an AI": Challenges 
+and AI Potential in Cancer Patient-Provider Communication. arXiv preprint 
+arXiv:2404.13409 (2024). doi:10.48550/arXiv.2404.13409 
+[101] Ziqi Yang, Xuhai Xu, Bingsheng Yao, Ethan Rogers, Shao Zhang, Stephen Intille, 
+Nawar Shara, Guodong Gordon Gao, and Dakuo Wang. 2024. Talk2care: An 
+llm-based voice assistant for communication between healthcare providers 
+and older adults. Proceedings of the ACM on Interactive, Mobile, Wearable and 
+Ubiquitous Technologies 8, 2 (2024), 1–35. doi:10.1145/3659625 
+[102] Bingsheng Yao, Menglin Zhao, Yuling Sun, Weidan Cao, Changchang Yin, 
+Stephen Intille, Xuhai Xu, Ping Zhang, Jingzhen Yang, and Dakuo Wang. 2025. 
+More Modality, More AI: Exploring Design Opportunities of AI-Based Multi-
+modal Remote Monitoring Technologies for Early Detection of Mental Health 
+Sequelae in Youth Concussion Patients. arXiv preprint arXiv:2502.03732 (2025). 
+doi:10.48550/arXiv.2502.03732 
+[103] Lili Yao, Mingzhao Xiao, Yetao Luo, Lupei Yan, Qinghua Zhao, and Yuerong 
+Li. 2021. Research on the factors that influence patients with colorectal cancer 
+participating in the prevention and control of surgical site infection: based on 
+the extended theory of planned behaviour. Health Expectations 24, 6 (2021), 
+2087–2097. doi:10.1111/hex.13355 
+[104] Hubert D Zając, Dana Li, Xiang Dai, Jonathan F Carlsen, Finn Kensing, and 
+Tariq O Andersen. 2023. Clinician-facing AI in the Wild: Taking Stock of the 
+Sociotechnical Challenges and Opportunities for HCI. ACM Transactions on 
+Computer-Human Interaction 30, 2 (2023), 1–39. doi:10.1145/3582430 
+[105] Souleima Zghab, Gabrielle Pagé, Mélanie Lussier, Sylvain Bédard, and Jinghui 
+Cheng. 2024. "It’s Sink or Swim": Exploring Patients’ Challenges and Tool Needs 
+for Self-Management of Postoperative Acute Pain. In Proceedings of the 2024 
+CHI Conference on Human Factors in Computing Systems (Honolulu, HI, USA) 
+(CHI ’24). Association for Computing Machinery, New York, NY, USA, Article 
+534, 11 pages. doi:10.1145/3613904.3642916 
+[106] Jingwen Zhang, Dingwen Li, Ruixuan Dai, Heidy Cos, Gregory A Williams, 
+Lacey Raper, Chet W Hammill, and Chenyang Lu. 2022. Predicting post­
+operative complications with wearables: a case study with patients undergoing 
+pancreatic surgery. Proceedings of the ACM on Interactive, Mobile, Wearable and 
+Ubiquitous Technologies 6, 2 (2022), 1–27. doi:10.1145/3534578 
+[107] Shao Zhang, Jianing Yu, Xuhai Xu, Changchang Yin, Yuxuan Lu, Bingsheng 
+Yao, Melanie Tory, Lace M. Padilla, Jeffrey Caterino, Ping Zhang, and Dakuo 
+Wang. 2024. Rethinking Human-AI Collaboration in Complex Medical Deci­
+sion Making: A Case Study in Sepsis Diagnosis. In Proceedings of the 2024 CHI 
+Conference on Human Factors in Computing Systems (Honolulu, HI, USA) (CHI 
+’24). Association for Computing Machinery, New York, NY, USA, Article 445, 
+18 pages. doi:10.1145/3613904.3642343 
+[108] Menglin Zhao, Zhuorui Yong, Ruijia Guan, Kai-Wei Chang, Adrian Haimovich, 
+Kei Ouchi, Timothy Bickmore, Bingsheng Yao, Dakuo Wang, and Smit Desai. 
+2025. Designing AI Tools for Clinical Care Teams to Support Serious Illness 
+Conversations with Older Adults in the Emergency Department. arXiv preprint 
+arXiv:2506.00241 (2025). 
+[109] Yiran Zhao, Yoojung Kim, Calvin Apodaca, Regina Casanova-Perez, Shefali 
+Haldar, Sonali R. Mishra, Julia C. Dunbar, Ari Pollack, and Wanda Pratt. 2021. 
+Supporting Goal-Based Collaboration for Hospitalized Children. Proc. ACM 
+Hum.-Comput. Interact. 5, CSCW1, Article 164 (April 2021), 22 pages. doi:10. 
+1145/3449238 

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extraction Lab</title>
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<header class="bar">
+  <b>Extraction Lab</b>
+  <div class="right">
+    <span id="keyArea"></span>
+    <input id="model" list="modelList" placeholder="选择模型，输入搜索" autocomplete="off">
+    <datalist id="modelList"></datalist>
+    <button id="newChat" class="link">＋ 新对话</button>
+  </div>
+</header>
+
+<main class="split">
+  <section class="chat">
+    <div id="msgs" class="msgs"></div>
+    <form id="composer" class="composer">
+      <div class="paperline">
+        <span>📎</span><select id="paperSel"></select>
+        <input type="file" id="paperFile" accept=".pdf,.txt" hidden>
+      </div>
+      <div class="inputrow">
+        <textarea id="input" rows="3" placeholder="输入消息…（Enter 发送，Shift+Enter 换行）"></textarea>
+        <button id="sendBtn" type="submit">发送</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="figure">
+    <div class="fighead">
+      <span id="figTitle">图</span>
+      <span class="right">
+        <button id="figPrev" class="link">‹</button><span id="figCount"></span><button id="figNext" class="link">›</button>
+        <button id="figDownload" class="link">下载</button>
+      </span>
+    </div>
+    <div class="figbody" id="figBody">
+      <div class="placeholder">模型回复里的图会显示在这里。</div>
+    </div>
+    <aside id="detail" class="detail" hidden></aside>
+  </section>
+</main>
+
+<script src="core.js"></script>
+<script src="backend.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
