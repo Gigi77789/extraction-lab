@@ -164,7 +164,7 @@ function showFigure() {
   if (S.figIdx < 0 || S.figIdx >= figs.length) S.figIdx = figs.length - 1;
   $('#figCount').textContent = figs.length ? `${S.figIdx + 1} / ${figs.length}` : '';
   $('#figPrev').disabled = S.figIdx <= 0; $('#figNext').disabled = S.figIdx >= figs.length - 1;
-  $('#figDownload').style.visibility = figs.length ? '' : 'hidden';
+  $('#figDownload').style.visibility = $('#figPng').style.visibility = figs.length ? '' : 'hidden';
   const f = figs[S.figIdx];
   body.className = 'figbody';
   if (!f) { $('#figTitle').textContent = '图'; body.innerHTML = `<div class="placeholder">模型回复里的图会显示在这里。</div>`; return; }
@@ -193,7 +193,7 @@ function renderMermaid(code) {
   MERMAID ||= new Promise((ok, no) => {
     const sc = document.createElement('script');
     sc.src = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js';
-    sc.onload = () => { window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'neutral' }); ok(window.mermaid); };
+    sc.onload = () => { window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'neutral', htmlLabels: false, flowchart: { htmlLabels: false } }); ok(window.mermaid); };
     sc.onerror = () => { MERMAID = null; no(new Error('Mermaid 库加载失败，检查网络')); };
     document.head.appendChild(sc);
   });
@@ -210,22 +210,47 @@ function cleanSVG(src) {
   if (!svg.getAttribute('viewBox') && svg.getAttribute('width') && svg.getAttribute('height')) svg.setAttribute('viewBox', `0 0 ${parseFloat(svg.getAttribute('width'))} ${parseFloat(svg.getAttribute('height'))}`);
   return svg.outerHTML;
 }
-$('#figDownload').onclick = () => {
-  const f = figures()[S.figIdx]; if (!f) return;
-  const svgEl = $('#figBody svg'); if (!svgEl) return;
-  let svgText;
+// The current figure as a standalone SVG string with explicit pixel size.
+function figSVG() {
+  const f = figures()[S.figIdx]; if (!f) return null;
+  const svgEl = $('#figBody svg'); if (!svgEl) return null;
+  const c = svgEl.cloneNode(true);
+  c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  let w, h;
   if (f.kind === 'map') {
-    const c = svgEl.cloneNode(true);
     const css = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules].map(r => r.cssText).filter(t => t.startsWith('#map')); } catch { return []; } }).join('\n');
-    c.setAttribute('viewBox', `-10 -6 ${LAYOUT.width + 20} ${LAYOUT.height + 12}`);
-    c.setAttribute('width', LAYOUT.width + 20); c.setAttribute('height', LAYOUT.height + 12);
-    c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    w = LAYOUT.width + 20; h = LAYOUT.height + 12;
+    c.setAttribute('viewBox', `-10 -6 ${w} ${h}`);
     c.insertAdjacentHTML('afterbegin', `<style>${css}\ntext{font-family:-apple-system,Helvetica,sans-serif}</style>`);
     c.querySelectorAll('.dim').forEach(n => n.classList.remove('dim'));
-    svgText = c.outerHTML;
-    dl(`knowledge-map-${S.figIdx + 1}.json`, JSON.stringify(f.map, null, 2), 'application/json');
-  } else svgText = svgEl.outerHTML;
-  dl(`figure-${S.figIdx + 1}.svg`, svgText, 'image/svg+xml');
+  } else {
+    const vb = (c.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { w = vb[2]; h = vb[3]; }
+    else { const r = svgEl.getBoundingClientRect(); w = r.width; h = r.height; }
+    c.style.maxWidth = '';
+  }
+  c.setAttribute('width', w); c.setAttribute('height', h);
+  return { f, text: c.outerHTML, w, h };
+}
+$('#figDownload').onclick = () => {
+  const g = figSVG(); if (!g) return;
+  if (g.f.kind === 'map') dl(`knowledge-map-${S.figIdx + 1}.json`, JSON.stringify(g.f.map, null, 2), 'application/json');
+  dl(`figure-${S.figIdx + 1}.svg`, g.text, 'image/svg+xml');
+};
+$('#figPng').onclick = () => {
+  const g = figSVG(); if (!g) return;
+  const scale = Math.min(3, Math.max(1, 4000 / Math.max(g.w, g.h)) ) ;
+  const img = new Image();
+  img.onload = () => {
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(g.w * scale); cv.height = Math.round(g.h * scale);
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `figure-${S.figIdx + 1}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }, 'image/png');
+  };
+  img.onerror = () => alert('这张图转 PNG 失败，可以先下载 SVG。');
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(g.text);
 };
 function dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
 
