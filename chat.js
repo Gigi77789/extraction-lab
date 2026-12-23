@@ -80,7 +80,7 @@ function md(src) {
 // Replace figure blocks with a chip so the chat stays readable.
 function bodyHTML(text, figN, streaming) {
   let t = String(text || '');
-  const re = figN != null || streaming ? /```\w*\s*[\[{<][\s\S]*?(```|$)/ : /$^/;
+  const re = figN != null || streaming ? /```(?:mermaid|\w*\s*[\[{<])[\s\S]*?(```|$)/ : /$^/;
   const m = t.match(re);
   if (m) {
     const done = m[1] === '```';
@@ -92,7 +92,12 @@ function bodyHTML(text, figN, streaming) {
        .replace(/<p>@@GEN@@<\/p>/, `<span class="figchip">⏳ 正在生成图…</span>`);
   return h;
 }
-function figures() { return (S.chat?.messages || []).filter(m => m.figure).map(m => m.figure); }
+function figures() {
+  const msgs = S.chat?.messages || [];
+  // Older replies saved before Mermaid support: detect their figure now.
+  for (const m of msgs) if (!m.figure && m.role === 'assistant' && /```mermaid/i.test(m.content || '')) { const f = figureFrom(m.content); if (f) m.figure = f; }
+  return msgs.filter(m => m.figure).map(m => m.figure);
+}
 function render() {
   paperChip();
   const box = $('#msgs');
@@ -101,6 +106,7 @@ function render() {
     box.innerHTML = '';
     return;
   }
+  figures();
   let fi = 0;
   box.innerHTML = msgs.map(m => {
     if (m.role === 'user') return `<div class="msg user"><div class="bubble ${m.content.length > 600 ? 'long' : ''}">${esc(m.content)}</div></div>`;
@@ -169,9 +175,29 @@ function showFigure() {
     body.innerHTML = cleanSVG(f.svg);
     return;
   }
+  if (f.kind === 'mermaid') {
+    $('#figTitle').textContent = '图 ' + (S.figIdx + 1);
+    body.className = 'figbody scroll';
+    body.innerHTML = `<div class="placeholder">正在画图…</div>`;
+    const idx = S.figIdx;
+    renderMermaid(f.code).then(svg => { if (S.figIdx === idx) body.innerHTML = svg; })
+      .catch(e => { if (S.figIdx === idx) body.innerHTML = `<div class="figerr">这段 Mermaid 画不出来：${esc(String(e?.message || e).slice(0, 300))}</div><pre class="mcode">${esc(f.code)}</pre>`; });
+    return;
+  }
   $('#figTitle').textContent = f.map.title || `Knowledge map · ${f.map.nodes.length} 个节点 · ${f.map.edges.length} 条连线`;
   body.innerHTML = '<svg id="map"></svg>';
   drawMap(f.map);
+}
+let MERMAID = null, merN = 0;
+function renderMermaid(code) {
+  MERMAID ||= new Promise((ok, no) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js';
+    sc.onload = () => { window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'neutral' }); ok(window.mermaid); };
+    sc.onerror = () => { MERMAID = null; no(new Error('Mermaid 库加载失败，检查网络')); };
+    document.head.appendChild(sc);
+  });
+  return MERMAID.then(mm => mm.render('mer' + (++merN), code)).then(r => r.svg);
 }
 $('#figPrev').onclick = () => { S.figIdx--; showFigure(); render(); };
 $('#figNext').onclick = () => { S.figIdx++; showFigure(); render(); };

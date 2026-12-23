@@ -116,6 +116,9 @@ function figureFrom(text, paperText) {
     const check = paperText ? checkMap(map, makeChecker(paperText)) : null;
     return { kind: 'map', map, check };
   }
+  const MER = /^\s*(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram(-v2)?|erDiagram|journey|gantt|pie|mindmap|timeline|quadrantChart|sankey-beta|block-beta|gitGraph|requirementDiagram|C4\w*|xychart-beta|architecture-beta|kanban|packet-beta)\b/;
+  const mer = blocks.find(b => b.lang === 'mermaid' || (!b.lang && MER.test(b.body)));
+  if (mer && mer.body.trim()) return { kind: 'mermaid', code: mer.body.trim() };
   const svg = blocks.find(b => /^\s*<svg[\s>]/i.test(b.body)) || (text.match(/<svg[\s\S]*?<\/svg>/i) && { body: text.match(/<svg[\s\S]*?<\/svg>/i)[0] });
   if (svg) return { kind: 'svg', svg: svg.body.trim() };
   return null;

@@ -77,3 +77,4 @@ button, input, textarea { font: inherit; color: inherit; }
 
 #paperSel { border: 1px solid var(--line); border-radius: 99px; padding: 3px 8px; background: #f6f5f1; color: var(--mute); font-size: 12.5px; max-width: 70%; }
 #keyArea button.link { background: none; color: var(--accent); padding: 4px 6px; }
+.figbody .mcode { margin: 0 20px; white-space: pre-wrap; font-size: 12px; color: var(--mute); }
